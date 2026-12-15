@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100 Сұрақ — Ағылшын Тілі Мини-Тренажері</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    @media (min-width: 1024px) {
+      #navGrid {
+        grid-template-columns: repeat(25, minmax(0, 1fr));
+      }
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.5);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- Main App Container -->
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <!-- Top Header -->
+    <header class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm mb-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
+              1 курс • ВТПО, РЭТ, ПИ26
+            </span>
+            <span id="modeBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              25 сұрақтық тест
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Ағылшын Тілі Мини-Тренажері (100 Сұрақ)
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            Әр сессияда 25 сұрақ • Қазақша аудармасы мен түсіндірмесі • Автоматты сақтау
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btnNewTest"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white shadow-sm transition cursor-pointer"
+          >
+            Жаңа тест (25 сұрақ)
+          </button>
+          <button
+            id="btnMistakesDrill"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-white shadow-sm transition cursor-pointer flex items-center gap-1.5"
+          >
+            <span>Қателермен жұмыс</span>
+            <span id="missedCountPill" class="px-1.5 py-0.5 text-xs rounded-full bg-black/20 font-bold">0</span>
+          </button>
+          <button
+            id="btnHistory"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
+          >
+            Нәтиже тарихы
+          </button>
+          <button
+            id="btnReset"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900 transition cursor-pointer"
+          >
+            Прогресті тазарту
+          </button>
+          <button
+            id="btnTheme"
+            type="button"
+            aria-label="Теманы ауыстыру"
+            class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
+            title="Күндізгі / Түнгі режим"
+          >
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mastery & Session Stats Bar -->
+      <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Меңгерілген сұрақтар</div>
+          <div class="mt-0.5 flex items-baseline gap-1.5">
+            <span id="statMastered" class="text-lg font-bold text-emerald-600 dark:text-emerald-400">0</span>
+            <span class="text-xs text-slate-400">/ 100</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mt-2 overflow-hidden">
+            <div id="masteryProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Қазіргі тест нәтижесі</div>
+          <div class="mt-0.5 flex items-baseline gap-1.5">
+            <span id="statSessionCorrect" class="text-lg font-bold text-indigo-600 dark:text-indigo-400">0</span>
+            <span id="statSessionTotal" class="text-xs text-slate-400">/ 25 дұрыс</span>
+          </div>
+          <div id="statSessionAnswered" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Жауап берілді: 0/25</div>
+        </div>
+
+        <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Қайталау қажет (Қателер)</div>
+          <div class="mt-0.5 flex items-baseline gap-1.5">
+            <span id="statMissedQueue" class="text-lg font-bold text-rose-600 dark:text-rose-400">0</span>
+            <span class="text-xs text-slate-400">сұрақ</span>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Келесі тестке басымдықпен түседі</div>
+        </div>
+
+        <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Аяқталған тесттер</div>
+          <div class="mt-0.5 flex items-baseline gap-1.5">
+            <span id="statHistoryCount" class="text-lg font-bold text-slate-800 dark:text-slate-200">0</span>
+            <span class="text-xs text-slate-400">рет</span>
+          </div>
+          <div id="statBestScore" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Үздік: —</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick-Jump Navigation Panel (1-25) -->
+    <section aria-label="Сұрақтарға жылдам өту" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4 shadow-sm mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Сұрақтар панелі
+        </span>
+        <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Дұрыс</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Қате</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-slate-700 inline-block"></span> Жауапсыз</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm ring-2 ring-indigo-600 inline-block"></span> Ағымдағы</span>
+        </div>
+      </div>
+      <div id="navGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
+    </section>
+
+    <!-- Active Question Card -->
+    <main id="questionCard" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm mb-4">
+      <!-- Question Meta -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-2">
+          <span id="qPositionLabel" class="text-sm font-bold text-indigo-600 dark:text-indigo-400">Сұрақ 1 / 25</span>
+          <span id="qBankIdLabel" class="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">#Q1</span>
+          <span id="qPriorityTag" class="hidden text-xs px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-medium">
+            Қайталау сұрағы
+          </span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button
+            id="btnToggleTranslation"
+            type="button"
+            class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-900 transition cursor-pointer"
+          >
+            Аударманы жасыру / көрсету
+          </button>
+          <div class="text-xs text-slate-400 hidden sm:block">
+            Пернелер: <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">A</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">E</kbd>, <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">←</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">→</kbd>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Text & Kazakh Translation Below -->
+      <div class="mb-5">
+        <h2 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug"></h2>
+        <p id="questionTranslation" class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 px-3.5 py-2 rounded-xl leading-relaxed"></p>
+      </div>
+
+      <!-- Variants Container -->
+      <div id="variantsList" class="space-y-2.5"></div>
+
+      <!-- Feedback & Kazakh Explanation Box -->
+      <div id="feedbackBox" class="hidden mt-5 rounded-xl p-4 border transition-all">
+        <div class="flex items-start gap-3">
+          <div id="feedbackIcon" class="text-xl leading-none mt-0.5"></div>
+          <div class="flex-1 min-w-0">
+            <div id="feedbackTitle" class="font-bold text-sm sm:text-base"></div>
+            <div id="feedbackCorrectLine" class="text-xs sm:text-sm mt-1"></div>
+            <div class="mt-2.5 pt-2.5 border-t border-black/10 dark:border-white/10">
+              <div class="text-xs font-bold uppercase tracking-wider opacity-80 mb-1">Түсіндірме</div>
+              <p id="feedbackExplanation" class="text-xs sm:text-sm leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prev / Next Navigation Buttons -->
+      <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+        <button
+          id="btnPrev"
+          type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+        >
+          ← Алдыңғы
+        </button>
+
+        <button
+          id="btnFinishSession"
+          type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer"
+        >
+          Сессияны аяқтау және сақтау
+        </button>
+
+        <button
+          id="btnNext"
+          type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+        >
+          Келесі →
+        </button>
+      </div>
+    </main>
+
+    <!-- Session Summary Card -->
+    <section id="summaryCard" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm mb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Сессия қорытындысы</span>
+          <h3 id="summaryScoreTitle" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5"></h3>
+          <p id="summarySubtitle" class="text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button
+            id="btnReviewWrong"
+            type="button"
+            class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer"
+          >
+            Қате сұрақтарды қарау
+          </button>
+          <button
+            id="btnStartNextFromSummary"
+            type="button"
+            class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer"
+          >
+            Келесі 25 сұрақ
+          </button>
+        </div>
+      </div>
+
+      <div id="summaryWrongList" class="mt-4 space-y-3"></div>
+    </section>
+
+    <!-- History Modal / Panel -->
+    <section id="historyPanel" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm mb-4">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Нәтиже тарихы</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Аяқталған тест сессиялары мен қайта тапсырулар</p>
+        </div>
+        <button
+          id="btnCloseHistory"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer"
+        >
+          Жабу ✕
+        </button>
+      </div>
+      <div id="historyList" class="space-y-2.5 max-h-96 overflow-y-auto"></div>
+    </section>
+  </div>
+
+  <!-- Custom Toast / Confirmation Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl">
+      <h4 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Растау</h4>
+      <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed"></p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button
+          id="modalCancel"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer"
+        >
+          Болдырмау
+        </button>
+        <button
+          id="modalConfirm"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer"
+        >
+          Растау
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-4 right-4 z-50 hidden max-w-sm bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 100-QUESTION BANK WITH KAZAKH TRANSLATIONS & EXPLANATIONS
+    // =========================================================================
+    const QUESTIONS_BANK = [
+      {
+        id: 1,
+        question: "Choose the correct one",
+        translation: "Дұрыс нұсқаны таңдаңыз",
+        variants: [
+          "We have English classes twice a week.",
+          "We has English classes twice a week.",
+          "Twice a week we have English classes.",
+          "We twice a week have English classes.",
+          "We have English classes two a week."
+        ],
+        correct: "We have English classes twice a week.",
+        explanation: "Мезгіл пысықтауышы (twice a week) ағылшын тілінде көбіне сөйлемнің соңында келеді, ал We есімдігімен Present Simple-да have етістігі қолданылады."
+      },
+      {
+        id: 2,
+        question: "Have you been to London? (ever)",
+        translation: "Сіз Лондонда болдыңыз ба? (қашан да болса / өміріңізде)",
+        variants: [
+          "Have you ever been to London?",
+          "Have ever you been to London?",
+          "Have you been ever to London?",
+          "Ever have you been to London?",
+          "Have you been to London ever?"
+        ],
+        correct: "Have you ever been to London?",
+        explanation: "Present Perfect сұраулы сөйлемінде ever үстеуі бастауыштан (you) кейін және негізгі етістіктің III формасының (been) алдында тұрады."
+      },
+      {
+        id: 3,
+        question: "Our friends must write tests. (often)",
+        translation: "Біздің достарымыз тест жазуы керек. (жиі)",
+        variants: [
+          "Our friends must often write tests",
+          "Our friends often must write tests",
+          "Often our friends must write tests",
+          "Our friends must write tests often",
+          "Our often friends must write tests"
+        ],
+        correct: "Our friends must often write tests",
+        explanation: "Жиілік үстеуі (often) модаль етістіктен (must) кейін және негізгі етістіктің (write) алдында қойылады."
+      },
+      {
+        id: 4,
+        question: "They go swimming in the lake. (sometimes)",
+        translation: "Олар көлде жүзуге барады. (кейбір кездерде)",
+        variants: [
+          "They sometimes go swimming in the lake",
+          "They go sometimes swimming in the lake",
+          "They go swimming sometimes in the lake",
+          "They go swimming in the lake sometimes",
+          "They go swimming in sometimes the lake"
+        ],
+        correct: "They sometimes go swimming in the lake",
+        explanation: "Sometimes үстеуі қалыпты етістіктің (go) алдында (немесе сөйлем басында/соңында) тұрады; go + V-ing тіркесінің арасын бөлмейді."
+      },
+      {
+        id: 5,
+        question: "The weather is bad in November. (always)",
+        translation: "Қарашада ауа райы нашар болады. (әрқашан)",
+        variants: [
+          "The weather is always bad in November.",
+          "The weather is bad in always November.",
+          "Always the weather is bad in November.",
+          "The weather is bad always in November.",
+          "The weather is bad in November always."
+        ],
+        correct: "The weather is always bad in November.",
+        explanation: "Always үстеуі to be етістігінің (is) ДӘЛ КЕЙІНІНДЕ тұрады."
+      },
+      {
+        id: 6,
+        question: "Peggy and Frank are late. (usually)",
+        translation: "Пегги мен Фрэнк кешігіп жүреді. (әдетте)",
+        variants: [
+          "Peggy and Frank are usually late.",
+          "Peggy and Frank are late usually.",
+          "Peggy and Frank usually are late.",
+          "Usually Peggy and Frank are late.",
+          "Peggy usually and Frank are late."
+        ],
+        correct: "Peggy and Frank are usually late.",
+        explanation: "Usually жиілік үстеуі to be етістігінің (are) кейін қойылады."
+      },
+      {
+        id: 7,
+        question: "I have met him before. (never)",
+        translation: "Мен оны бұрын кездестіргенмін. (ешқашан)",
+        variants: [
+          "I have never met him before.",
+          "I never have met him before.",
+          "I have met never him before.",
+          "Never I have met him before.",
+          "I have met him before never."
+        ],
+        correct: "I have never met him before.",
+        explanation: "Present Perfect шағында never үстеуі көмекші етістік (have) пен негізгі етістіктің III формасының (met) ортасында тұрады."
+      },
+      {
+        id: 8,
+        question: "John watches TV. (seldom)",
+        translation: "Джон теледидар көреді. (сирек)",
+        variants: [
+          "John seldom watches TV.",
+          "Seldom John watches TV.",
+          "John watches seldom TV.",
+          "John watches TV seldom.",
+          "TV John watches seldom."
+        ],
+        correct: "John seldom watches TV.",
+        explanation: "Seldom (сирек) үстеуі негізгі етістіктің (watches) алдында келеді."
+      },
+      {
+        id: 9,
+        question: "She will love him. (always)",
+        translation: "Ол оны жақсы көретін болады. (әрқашан)",
+        variants: [
+          "She will always love him.",
+          "She will love always him.",
+          "She always will love him.",
+          "She will love him always.",
+          "Always she will love him."
+        ],
+        correct: "She will always love him.",
+        explanation: "Күрделі етістік формасында (will love) always үстеуі бірінші көмекші/модаль етістіктен (will) кейін қойылады."
+      },
+      {
+        id: 10,
+        question: "______ don't you do your home task?",
+        translation: "______ үй тапсырмасын орындамайсың?",
+        variants: ["Why", "Where", "What", "When", "How"],
+        correct: "Why",
+        explanation: "Себебін сұрау үшін «Неге...?» мағынасында Why сұрау есімдігі қолданылады."
+      },
+      {
+        id: 11,
+        question: "Pete … married, but he doesn't have children.",
+        translation: "Пит … үйленген, бірақ балалары жоқ.",
+        variants: ["is", "been", "are", "were", "am"],
+        correct: "is",
+        explanation: "Жекеше 3-жақтағы Pete бастауышымен және қазіргі шақтағы жалғасымен (doesn't have) is формасы үйлеседі."
+      },
+      {
+        id: 12,
+        question: "They … a big house by the sea.",
+        translation: "Олардың теңіз жағасында үлкен үйі … .",
+        variants: ["have", "having", "has", "are have", "hasn’t"],
+        correct: "have",
+        explanation: "Көпше түрдегі They есімдігімен Present Simple шағында «ие болу» мағынасында have қолданылады."
+      },
+      {
+        id: 13,
+        question: "More women … these days.",
+        translation: "Қазіргі күндері әйелдер көбірек … .",
+        variants: ["are working", "is working", "was working", "were worked", "are worked"],
+        correct: "are working",
+        explanation: "These days (қазіргі күндері) уақытша үрдісті білдіреді, ал more women көпше түрде тұрғандықтан are working дұрыс."
+      },
+      {
+        id: 14,
+        question: "… were you yesterday? I called you many times.",
+        translation: "Кеше … болдың? Саған бірнеше рет қоңырау шалдым.",
+        variants: ["Where", "Why", "What", "When", "How many"],
+        correct: "Where",
+        explanation: "«Кеше қайда болдың? Мен саған көп рет қоңырау шалдым» мағынасында орынды сұрайтын Where сөзі келеді."
+      },
+      {
+        id: 15,
+        question: "After I … school, I took a job on the railways.",
+        translation: "Мектепті … кейін, мен теміржолға жұмысқа тұрдым.",
+        variants: ["left", "leave", "was left", "am leave", "leaved"],
+        correct: "left",
+        explanation: "Өткен шақтағы оқиғалар тізбегі (took) сақталып тұр; leave етістігінің бұрыс өткен шағы — left."
+      },
+      {
+        id: 16,
+        question: "I … a new computer last week, so I can work at home.",
+        translation: "Өткен аптада жаңа компьютер …, сондықтан үйде жұмыс істей аламын.",
+        variants: ["bought", "buyed", "buy", "have bought", "will buy"],
+        correct: "bought",
+        explanation: "Last week (өткен аптада) — аяқталған өткен шақ (Past Simple) белгісі; buy етістігінің II формасы — bought (buyed қате)."
+      },
+      {
+        id: 17,
+        question: "… time do you spend on home work?",
+        translation: "Үй тапсырмасына … уақыт жұмсайсың?",
+        variants: ["How much", "How many", "What", "When", "How long"],
+        correct: "How much",
+        explanation: "Time (уақыт) саналмайтын зат есім болғандықтан, мөлшерін сұрау үшін How much қолданылады."
+      },
+      {
+        id: 18,
+        question: "We can't play tennis because it … . .",
+        translation: "Біз теннис ойнай алмаймыз, өйткені … .",
+        variants: ["is raining", "rain", "was rained", "rains", "were raining"],
+        correct: "is raining",
+        explanation: "Қазір теннис ойнай алмаудың себебі — дәл қазір жаңбыр жауып тұрғаны (Present Continuous: it is raining)."
+      },
+      {
+        id: 19,
+        question: "I … have to get up early on Sundays, I can stay in bed late.",
+        translation: "Жексенбі күндері ерте тұруым … , төсекте ұзақ жата аламын.",
+        variants: ["don’t", "haven’t", "did", "do", "didn’t"],
+        correct: "don’t",
+        explanation: "«Жексенбіде ерте тұрудың қажеті жоқ» мағынасында I don't have to құрылымы қолданылады."
+      },
+      {
+        id: 20,
+        question: "… you have a nice time yesterday?",
+        translation: "Кеше уақытыңды жақсы өткіздің … ?",
+        variants: ["Did", "Have", "Had", "Was", "Does"],
+        correct: "Did",
+        explanation: "Yesterday (кеше) — Past Simple; сұраулы сөйлем құру үшін негізгі етістіктің (have) алдына Did көмекші етістігі қойылады."
+      },
+      {
+        id: 21,
+        question: "What … you … after you got home?",
+        translation: "Үйге жеткеннен кейін не … ?",
+        variants: ["did, do", "do, do", "are, do", "have, do", "were, do"],
+        correct: "did, do",
+        explanation: "After you got home өткен шақта болғандықтан, сұраулы сөйлемде What did you do? (Не істедің?) қолданылады."
+      },
+      {
+        id: 22,
+        question: "He's going to Spain, … he’s learning Spanish.",
+        translation: "Ол Испанияға бармақшы, … испан тілін үйреніп жүр.",
+        variants: ["so", "but", "although", "because", "unfortunately"],
+        correct: "so",
+        explanation: "Испанияға бару жоспарының нәтижесі/себеп-салдары ретінде «сондықтан» мағынасында so жалғаулығы келеді."
+      },
+      {
+        id: 23,
+        question: "He passed all his exams … he worked hard.",
+        translation: "Ол барлық емтиханын тапсырды, … көп еңбектенді.",
+        variants: ["because", "however", "but", "so", "while"],
+        correct: "because",
+        explanation: "Емтихандарды тапсыруының себебін («өйткені ол көп еңбектенді») білдіру үшін because қолданылады."
+      },
+      {
+        id: 24,
+        question: "She's very quiet, … I'm a lot more sociable.",
+        translation: "Ол өте тұйық, … мен әлдеқайда ашықпын.",
+        variants: ["but", "however", "because", "so", "while"],
+        correct: "but",
+        explanation: "Екі қарама-қарсы ойды («ол өте тұйық, бірақ мен әлдеқайда ашықпын») байланыстыру үшін but жалғаулығы дұрыс."
+      },
+      {
+        id: 25,
+        question: "When Sally was at school, she … in a football team.",
+        translation: "Салли мектепте оқып жүргенде, ол футбол командасында … .",
+        variants: ["played", "play", "was played", "plays", "playing"],
+        correct: "played",
+        explanation: "Өткен шақтағы тұрақты әрекет/факт (When Sally was at school) Past Simple-да played етістігімен беріледі."
+      },
+      {
+        id: 26,
+        question: "When George was young, he always … to school.",
+        translation: "Джордж жас кезінде, ол әрқашан мектепке … .",
+        variants: ["walked", "walking", "was walk", "walk", "walks"],
+        correct: "walked",
+        explanation: "Өткен шақтағы қайталанатын әрекет (When George was young... always) Past Simple-да walked түрінде айтылады."
+      },
+      {
+        id: 27,
+        question: "When we arrived at the party, guests … . .",
+        translation: "Біз кешке барғанда, қонақтар … .",
+        variants: ["were dancing", "are dancing", "dances", "dance", "dancing"],
+        correct: "were dancing",
+        explanation: "Өткен шақтағы бір мезетте (arrived) жүріп жатқан іс-әрекет Past Continuous-та (guests were dancing) беріледі."
+      },
+      {
+        id: 28,
+        question: "He saw the accident, when he … home after work.",
+        translation: "Ол жұмыстан кейін үйге … кезде апатты көрді.",
+        variants: ["was coming", "is coming", "come", "were coming", "comes"],
+        correct: "was coming",
+        explanation: "Жұмыстан үйге қайтып келе жатқан процестің үстінде (Past Continuous: he was coming) кенеттен апатты көрді (saw)."
+      },
+      {
+        id: 29,
+        question: "I didn't see their faces, because they … masks.",
+        translation: "Мен олардың жүздерін көрмедім, өйткені олар бетперде … .",
+        variants: ["were wearing", "weared", "wore", "are wearing", "wearing"],
+        correct: "were wearing",
+        explanation: "Өткен шақта беттерін көрмеу себебі — сол сәтте бетперде тағып тұрғандықтары (were wearing)."
+      },
+      {
+        id: 30,
+        question: "I met Susan while I … at the bus stop.",
+        translation: "Мен аялдамада … кезде Сюзанды кездестірдім.",
+        variants: ["was waiting", "waited", "am waiting", "wait", "waiting"],
+        correct: "was waiting",
+        explanation: "While (—п жатқанда) жалғаулығынан кейін созылмалы іс-әрекет Past Continuous-та (I was waiting) қолданылады."
+      },
+      {
+        id: 31,
+        question: "Yesterday I … an argument with my boss.",
+        translation: "Кеше бастығыммен сөзге келіп … .",
+        variants: ["had", "have", "are having", "was having", "am have"],
+        correct: "had",
+        explanation: "Yesterday (кеше) болған нақты оқиға Past Simple-да had формасымен беріледі."
+      },
+      {
+        id: 32,
+        question: "When we went to the park, they … the windows open.",
+        translation: "Біз саябаққа барғанда, олар терезелерді ашық … .",
+        variants: ["left", "were leaving", "leave", "are leaving", "didn’t leaved"],
+        correct: "left",
+        explanation: "Саябаққа барған кезде терезелерді ашық қалдырып кеткені — аяқталған өткен әрекет (left)."
+      },
+      {
+        id: 33,
+        question: "Tracy waited .....the bus station for an hour.",
+        translation: "Трэйси автобус бекетінде … бір сағат күтті.",
+        variants: ["at", "under", "across", "into", "on"],
+        correct: "at",
+        explanation: "Автобус бекеті/аялдамасы сияқты нүктелік орында күту мағынасында at предлогы қолданылады."
+      },
+      {
+        id: 34,
+        question: "You can get there ..... bus or ..... foot.",
+        translation: "Онда … баруға болады.",
+        variants: ["by / on", "with /with", "on / on", "by / by", "on / by"],
+        correct: "by / on",
+        explanation: "Көлік түрімен жүруде by bus, ал жаяу жүруде тұрақты түрде on foot айтылады."
+      },
+      {
+        id: 35,
+        question: "We … having a holiday soon.",
+        translation: "Жақында демалысқа шығамыз.",
+        variants: ["are", "can", "want", "would like", "are going to"],
+        correct: "are",
+        explanation: "Жоспарланған алдағы уақытты білдіру үшін Present Continuous (We are having a holiday soon) қолданылады."
+      },
+      {
+        id: 36,
+        question: "We … planning to set up a new company.",
+        translation: "Біз жаңа компания құруды жоспарлап … .",
+        variants: ["are", "are going to", "promise", "think", "would love"],
+        correct: "are",
+        explanation: "We бастауышынан кейін plan етістігінің -ing формасымен (planning) Present Continuous құру үшін are көмекші етістігі қажет."
+      },
+      {
+        id: 37,
+        question: "What … … after this course?.",
+        translation: "Осы курстан кейін не … ?",
+        variants: ["are you planning to do", "would like you", "are you going to", "you can", "you think"],
+        correct: "are you planning to do",
+        explanation: "Сұраулы сөйлемде «Осы курстан кейін не істеуді жоспарлап жүрсің?» деп толық сұрау құрайтын нұсқа — are you planning to do."
+      },
+      {
+        id: 38,
+        question: "I … to find a job.",
+        translation: "Мен жұмыс табуға … .",
+        variants: ["hope", "enjoy", "am thinking of", "can", "loving"],
+        correct: "hope",
+        explanation: "Hope етістігінен кейін to + инфинитив (to find) қолданылады (enjoy пен am thinking of-тан кейін -ing келеді)."
+      },
+      {
+        id: 39,
+        question: "Soon holidays! Where … this summer?",
+        translation: "Жақында демалыс! Осы жазда қайда … ?",
+        variants: ["are you going", "shall you go", "you are going", "plan you go", "are you plan"],
+        correct: "are you going",
+        explanation: "Жазғы демалыс жоспары туралы сұрауда сұраулы сөз тәртібі сақталып, Where are you going? қолданылады."
+      },
+      {
+        id: 40,
+        question: "We … seeing you again next holiday.",
+        translation: "Келесі демалыста сізбен қайта кездесуді … .",
+        variants: ["are looking forward to", "want to", "would love to", "want", "are looking forward"],
+        correct: "are looking forward to",
+        explanation: "Look forward to тіркесіндегі to — предлог, сондықтан одан кейін етістіктің -ing формасы (seeing) келеді."
+      },
+      {
+        id: 41,
+        question: "Is she writing to Leonardo di Caprio?. – Yes, she is in love with ….. !",
+        translation: "Ол Леонардо Ди Каприоға хат жазып отыр ма? – Иә, ол … ғашық!",
+        variants: ["him", "her", "his", "he", "that"],
+        correct: "him",
+        explanation: "Предлогтан (with) кейін және ер адамға сілтеп тұрғандықтан, толықтауыш септіктегі him есімдігі қолданылады."
+      },
+      {
+        id: 42,
+        question: "I can’t understand ….. when she speaks German with ….. .",
+        translation: "Ол … немісше сөйлескенде, мен … түсінбеймін.",
+        variants: ["her / me", "him / me", "us / it", "they / me", "- / me"],
+        correct: "her / me",
+        explanation: "Мәтінмәндегі әйел адамға (she) сілтеп understand етістігінен кейін her, ал with предлогынан кейін me қолданылады."
+      },
+      {
+        id: 43,
+        question: "The level, when water _____ at sea, is 212 degrees Fahrenheit.",
+        translation: "Теңіз деңгейінде су … кезде, температурасы 212 градус Фаренгейт болады.",
+        variants: ["boils", "is boiling", "boiled", "to boil", "will boil"],
+        correct: "boils",
+        explanation: "Жалпы ғылыми факт/заңдылық Present Simple шағында беріледі; water үшін boils формасы дұрыс."
+      },
+      {
+        id: 44,
+        question: "I … tomatoes and potatos in my garden.",
+        translation: "Бақшамда … қызанақ пен картоп өсіремін.",
+        variants: ["usually grow", "am usually growing", "grows", "is growing", "am grow"],
+        correct: "usually grow",
+        explanation: "Usually және бақтағы тұрақты іс-әрекет Present Simple-да I grow түрінде қолданылады."
+      },
+      {
+        id: 45,
+        question: "Do you speak English? I …. My brother is teaching me.",
+        translation: "Сен ағылшынша сөйлейсің бе? Мен … . Ағам маған үйретіп жүр.",
+        variants: ["am learning", "learn", "learns", "learning", "are learning"],
+        correct: "am learning",
+        explanation: "Ағасы қазір үйретіп жатқан уақытша процесс Present Continuous-та I am learning деп беріледі."
+      },
+      {
+        id: 46,
+        question: "I would like to lose weight, so I … supper this week.",
+        translation: "Салмақ тастағым келеді, сондықтан осы аптада кешкі ас … .",
+        variants: ["do not eat", "am not eating", "not eat", "does’t eat", "don’t eated"],
+        correct: "do not eat",
+        explanation: "Осы аптадағы/әдеттегі тәртіп ретінде I do not eat нұсқасы грамматикалық жағынан дұрыс."
+      },
+      {
+        id: 47,
+        question: "Tom is in Warsaw at the moment. He … at the Mariott Hotel.",
+        translation: "Том дәл қазір Варшавада. Ол Mariott қонақүйінде … .",
+        variants: ["is staying", "stays", "stay", "are staying", "staying"],
+        correct: "is staying",
+        explanation: "At the moment (дәл қазіргі сәтте) уақытша тұруды білдіру үшін Present Continuous (He is staying) қолданылады."
+      },
+      {
+        id: 48,
+        question: "Can you see those people? I wonder what … about.",
+        translation: "Ана адамдарды көріп тұрсың ба? Не туралы … білгім келеді.",
+        variants: ["they are talking", "do they talk", "are they talk", "does’n talking", "talk"],
+        correct: "they are talking",
+        explanation: "Жанама сұрақта (I wonder what...) сұраулы инверсия болмай, түзу сөз тәртібімен they are talking қолданылады."
+      },
+      {
+        id: 49,
+        question: "He is amazingly talented at languages. He … seven languages very well.",
+        translation: "Ол тілдерге таңғаларлық қабілетті. Ол жеті тілде өте жақсы … .",
+        variants: ["speaks", "is speaking", "speak", "are speaking", "speaking"],
+        correct: "speaks",
+        explanation: "Тұрақты қабілет/дағды Present Simple-да беріледі; He үшін speaks қолданылады."
+      },
+      {
+        id: 50,
+        question: "Usually I … at 3.00, but this month I have worked until 5.00 to earn more money.",
+        translation: "Әдетте мен сағат 3:00-де …, бірақ осы айда көбірек ақша табу үшін 5:00-ге дейін жұмыс істедім.",
+        variants: ["finish", "am finishing", "finishes", "is finish", "are finishing"],
+        correct: "finish",
+        explanation: "Usually (әдетте) күнделікті әдетті білдіреді, сондықтан I finish қолданылады."
+      },
+      {
+        id: 51,
+        question: "Kelly knows ….. about computers. She is a computer programmer.",
+        translation: "Келли компьютер туралы … біледі. Ол компьютер бағдарламашысы.",
+        variants: ["everything", "something", "anything", "some", "any"],
+        correct: "everything",
+        explanation: "Бағдарламашы болғандықтан, компьютер туралы «бәрін біледі» мағынасында everything дұрыс."
+      },
+      {
+        id: 52,
+        question: "Will you give me ….. to drink, please? I'm thirsty.",
+        translation: "Маған ішетін … бересің бе? Шөлдеп тұрмын.",
+        variants: ["something", "anything", "nothing", "some", "no"],
+        correct: "something",
+        explanation: "Сыпайы өтініш/ұсыныс сұрауларында ішетін бір нәрсе сұрау үшін something қолданылады."
+      },
+      {
+        id: 53,
+        question: "There is …. in the next room, who wants to speak to you.",
+        translation: "Көрші бөлмеде … бар, ол сенімен сөйлескісі келеді.",
+        variants: ["somebody", "anybody", "nobody", "some", "any"],
+        correct: "somebody",
+        explanation: "Болымды сөйлемде белгісіз бір адам («әлдекім») туралы айтқанда somebody қолданылады."
+      },
+      {
+        id: 54,
+        question: "Sam's pen is broken; he has got …. to write with.",
+        translation: "Сэмнің қаламы сынып қалды; оның жазатын … жоқ.",
+        variants: ["nothing", "something", "anything", "some", "any"],
+        correct: "nothing",
+        explanation: "Қаламы сынып қалғандықтан, жазатын «ештеңесі жоқ» мағынасында nothing қолданылады."
+      },
+      {
+        id: 55,
+        question: "The policeman wanted me to tell him ….. I know.",
+        translation: "Полицей менің білетін … айтуымды сұрады.",
+        variants: ["everything", "something", "anything", "every", "some"],
+        correct: "everything",
+        explanation: "Полицей білетін «барлығын» айтуды сұрағанда everything қолданылады."
+      },
+      {
+        id: 56,
+        question: "I don't want ….. to help me. I can very well do it myself.",
+        translation: "Маған көмектесетін … қаламаймын. Өзім де жақсы орындай аламын.",
+        variants: ["anybody", "somebody", "nobody", "any", "no"],
+        correct: "anybody",
+        explanation: "Болымсыз сөйлемде (don't want) «ешкімді» мағынасында anybody қолданылады (қос болымсыздық болмас үшін)."
+      },
+      {
+        id: 57,
+        question: "The museum is free. It doesn’t cost ….. to go in.",
+        translation: "Мұражай тегін. Кіру үшін … төленбейді.",
+        variants: ["anything", "something", "nothing", "any", "no"],
+        correct: "anything",
+        explanation: "Doesn't cost болымсыз формасымен бірге «ештеңе тұрмайды» мағынасында anything қолданылады."
+      },
+      {
+        id: 58,
+        question: "Would you like ….. to drink? – Yes, please – a glass of apple juice.",
+        translation: "Ішетін … қалайсыз ба? – Иә, өтінемін — бір стақан алма шырыны.",
+        variants: ["something", "anything", "nothing", "somebody", "anybody"],
+        correct: "something",
+        explanation: "Would you like...? ұсыныс сөйлемінде something қолданылады."
+      },
+      {
+        id: 59,
+        question: "Let's have dinner. ….. is hungry.",
+        translation: "Кешкі ас ішейік. … қарны ашты.",
+        variants: ["everybody", "somebody", "anybody", "every", "some"],
+        correct: "everybody",
+        explanation: "Кешкі асқа шақырғанда «бәрі қарны ашты» мағынасында everybody (немесе somebody) келеді; мұнда everybody жалпы шақыруға сай."
+      },
+      {
+        id: 60,
+        question: "It's autumn. You can see yellow leaves …..",
+        translation: "Қазір күз. Сары жапырақтарды … көруге болады.",
+        variants: ["everywhere", "somewhere", "nowhere", "somebody", "some"],
+        correct: "everywhere",
+        explanation: "Күзде сары жапырақтар «барлық жерде» көрінеді — everywhere."
+      },
+      {
+        id: 61,
+        question: "Where ….. Susanne live?",
+        translation: "Сюзанна қайда … ?",
+        variants: ["Does", "Do", "Are", "Is", "was"],
+        correct: "Does",
+        explanation: "Susanne — жекеше 3-жақ; Present Simple сұраулы сөйлемінде Does көмекші етістігі қолданылады."
+      },
+      {
+        id: 62,
+        question: "What ….. you usually eat for breakfast?",
+        translation: "Таңғы асқа әдетте не … ?",
+        variants: ["Do", "Does", "Is", "Are", "Were"],
+        correct: "Do",
+        explanation: "You есімдігімен Present Simple сұраулы сөйлемінде Do қолданылады."
+      },
+      {
+        id: 63,
+        question: "Where … you live?",
+        translation: "Қайда … ?",
+        variants: ["Do", "Does", "Are", "Is", "Am"],
+        correct: "Do",
+        explanation: "Where do you live? — тұрақты мекенжайды сұрайтын Present Simple сұрауы, көмекші етістігі Do."
+      },
+      {
+        id: 64,
+        question: "… you speak English?",
+        translation: "Ағылшынша сөйлейсің … ?",
+        variants: ["Do", "Does", "Is", "Are", "Im"],
+        correct: "Do",
+        explanation: "Speak негізгі етістігімен you бастауышына Do сұраулық көмекші етістігі қойылады."
+      },
+      {
+        id: 65,
+        question: "… she have a car?",
+        translation: "Оның көлігі бар … ?",
+        variants: ["Does", "Do", "Is", "Are", "Am"],
+        correct: "Does",
+        explanation: "She үшін Present Simple сұрауында Does қолданылады (негізгі етістік бастапқы have күйінде қалады)."
+      },
+      {
+        id: 66,
+        question: "… hearing bad news make you depressed?",
+        translation: "Жаман хабар есту сені күйзеліске түсіре … ?",
+        variants: ["Does", "Do", "Is", "Are", "Am"],
+        correct: "Does",
+        explanation: "Герундийлік тіркес (hearing bad news) жекеше ұғым ретінде қарастырылып, Does make... құрылымы қолданылады."
+      },
+      {
+        id: 67,
+        question: "… you like chocolate?",
+        translation: "Шоколад ұнай … ?",
+        variants: ["Do", "Does", "Am", "Is", "Are"],
+        correct: "Do",
+        explanation: "Like етістігімен және you есімдігімен Do you like chocolate? деп сұралады."
+      },
+      {
+        id: 68,
+        question: "How often ….. you rent a video?",
+        translation: "Қаншалықты жиі видео жалға … ?",
+        variants: ["Do", "Does", "Are", "Is", "Am"],
+        correct: "Do",
+        explanation: "How often жиілікті сұрайды, you бастауышымен Present Simple-да Do қолданылады."
+      },
+      {
+        id: 69,
+        question: "… it rain a lot in Vienna?",
+        translation: "Венада жаңбыр жиі жауа … ?",
+        variants: ["Does", "Do", "Is", "Are", "Am"],
+        correct: "Does",
+        explanation: "Rain етістігімен және it есімдігімен сұраулы сөйлем Does it rain...? түрінде жасалады."
+      },
+      {
+        id: 70,
+        question: "… they live in London?",
+        translation: "Олар Лондонда тұра … ?",
+        variants: ["Do", "Does", "Are", "Is", "Am"],
+        correct: "Do",
+        explanation: "Көпше түрдегі they есімдігімен Present Simple сұрауында Do қолданылады."
+      },
+      {
+        id: 71,
+        question: "When can we meet again?",
+        translation: "Қашан қайта кездесе аламыз?",
+        variants: ["When you are free.", "It was two days ago.", "Can you help me?", "Yes, of course", "Thank you"],
+        correct: "When you are free.",
+        explanation: "«Қашан қайта кездесе аламыз?» деген сұраққа уақыт/шартпен жауап беретін нұсқа — When you are free."
+      },
+      {
+        id: 72,
+        question: "When do you study?",
+        translation: "Қашан сабақ оқисың?",
+        variants: ["in the evenings", "at school", "in the library", "of, course", "at university"],
+        correct: "in the evenings",
+        explanation: "When («Қашан?») сұрағы мезгілді сұрайды, сондықтан in the evenings дұрыс."
+      },
+      {
+        id: 73,
+        question: "Let's have dinner now.",
+        translation: "Қазір кешкі ас ішейік.",
+        variants: ["Tom isn't here yet", "You aren't eating.", "There aren't any.", "Have you a book?", "Don't you?"],
+        correct: "Tom isn't here yet",
+        explanation: "Кешкі асқа шақыруға сәйкес келетін сөйлем — Tom isn't here yet (Том әлі келген жоқ)."
+      },
+      {
+        id: 74,
+        question: "The snow was …… heavily when I left the house.",
+        translation: "Үйден шыққан кезде қар қатты … жатқан болатын.",
+        variants: ["falling", "dropping", "landing", "descending", "rising"],
+        correct: "falling",
+        explanation: "Қар туралы «қатты жауып тұрды» мағынасында snow was falling тұрақты тіркесі қолданылады."
+      },
+      {
+        id: 75,
+        question: "I can't find my keys anywhere - I …… have left them at work.",
+        translation: "Кілтімді еш жерден таба алмай тұрмын — жұмыста қалдырып кеткен … .",
+        variants: ["must", "can", "ought", "would", "to be"],
+        correct: "must",
+        explanation: "Кілтті таба алмағанда оны жұмыста қалдырған болуы мүмкін деген күшті болжам үшін must have + V3 қолданылады."
+      },
+      {
+        id: 76,
+        question: "When a car pulled out in front of her, Jane did well not to …… control of her bicycle.",
+        translation: "Алдынан бір көлік шыға келгенде, Джейн велосипедін басқаруды … алмай, жақсы алып шықты.",
+        variants: ["lose", "miss", "fail", "drop", "find"],
+        correct: "lose",
+        explanation: "«Басқаруды жоғалту» — lose control тұрақты тіркесі."
+      },
+      {
+        id: 77,
+        question: "According to Richard's …… the train leaves at 7 o'clock.",
+        translation: "Ричардтың … сәйкес, пойыз сағат 7-де жүреді.",
+        variants: ["information", "opinion", "advice", "knowledge", "level"],
+        correct: "information",
+        explanation: "Пойыздың жүру уақыты туралы мәлімет/ақпарат мағынасында information сөзі сәйкес келеді."
+      },
+      {
+        id: 78,
+        question: "When you stay in a country for some time you get used to the people's …… of life.",
+        translation: "Бір елде біраз уақыт тұрғанда, сол жердегі халықтың өмір … үйренесің.",
+        variants: ["way", "habit", "custom", "system", "life"],
+        correct: "way",
+        explanation: "«Өмір салты» ағылшын тілінде way of life тіркесімен беріледі."
+      },
+      {
+        id: 79,
+        question: "The builders are …… good progress with the new house.",
+        translation: "Құрылысшылар жаңа үйде жақсы ілгерілеу … жатыр.",
+        variants: ["making", "getting", "doing", "taking", "thinking"],
+        correct: "making",
+        explanation: "«Прогресс жасау / ілгерілеу» — make progress тұрақты тіркесі."
+      },
+      {
+        id: 80,
+        question: "She is now taking a more positive …… to her studies and should do well.",
+        translation: "Ол қазір оқуына анағұрлым оң … қарап жүр және жақсы нәтиже көрсетуі керек.",
+        variants: ["attitude", "behaviour", "manner", "style", "life"],
+        correct: "attitude",
+        explanation: "Оқуға деген көзқарас мағынасында attitude to (studies) қолданылады."
+      },
+      {
+        id: 81,
+        question: "What differences are there …… the English spoken in the UK and the English spoken in the US?",
+        translation: "Ұлыбританиядағы ағылшын тілі мен АҚШ-тағы ағылшын тілінің … қандай айырмашылықтар бар?",
+        variants: ["between", "among", "beside", "with", "and"],
+        correct: "between",
+        explanation: "Екі нәрсенің (Ұлыбритания ағылшын тілі мен АҚШ ағылшын тілі) арасындағы айырмашылықты айтқанда between қолданылады."
+      },
+      {
+        id: 82,
+        question: "At 6 p.m. I started to get angry with him because he was late ….",
+        translation: "Кешкі сағат 6-да оған ашулана бастадым, өйткені ол … кешігіп келді.",
+        variants: ["as usual", "in general", "typically", "usually", "never"],
+        correct: "as usual",
+        explanation: "«Әдеттегідей кешігіп келді» мағынасында сөйлем соңында as usual қолданылады."
+      },
+      {
+        id: 83,
+        question: "A local company has agreed to …… the school team with football shirts.",
+        translation: "Жергілікті компания мектеп командасын футбол жейделерімен … келісті.",
+        variants: ["supply", "contribute", "give", "produce", "type"],
+        correct: "supply",
+        explanation: "Supply someone with something («біреуді бір нәрсемен қамтамасыз ету») — дұрыс құрылым."
+      },
+      {
+        id: 84,
+        question: "I really enjoy stories that are …… in the distant future.",
+        translation: "Оқиғасы алыс болашақта өтетін әңгімелер маған қатты ұнайды.",
+        variants: ["set", "found", "put", "placed", "take"],
+        correct: "set",
+        explanation: "Оқиғаның қай уақытта/жерде өтетінін білдіру үшін be set in... етістігі қолданылады."
+      },
+      {
+        id: 85,
+        question: "That old saucepan will come in …… when we go camping.",
+        translation: "Табиғатқа шығып, шатырмен демалғанда ол ескі кастрюль кәдеге жарайды.",
+        variants: ["handy", "convenient", "fitting", "suitable", "going"],
+        correct: "handy",
+        explanation: "Come in handy — «кәдеге жарау, пайдалы болу» мағынасындағы тұрақты идиома."
+      },
+      {
+        id: 86,
+        question: "You should not have a dog if you are not …… to look after it.",
+        translation: "Оған күтім жасауға дайын болмасаң, ит асырамағаның жөн.",
+        variants: ["prepared", "adapted", "arranged", "decided", "get"],
+        correct: "prepared",
+        explanation: "Be prepared to do something («бір нәрсеге дайын болу») — дұрыс мағыналық тіркес."
+      },
+      {
+        id: 87,
+        question: "The windows in my flat are dirty. I haven't cleaned them yet. I ….. it this Saturday.",
+        translation: "Пәтерімдегі терезелер лас. Әлі жуған жоқпын. Осы сенбіде жуамын.",
+        variants: ["am going to do", "will do", "will be doing", "am doing", "is going to do"],
+        correct: "am going to do",
+        explanation: "Бұрыннан ойластырылған ниет/жоспар (терезелердің лас екенін көріп, сенбіде жууды ұйғару) үшін be going to қолданылады."
+      },
+      {
+        id: 88,
+        question: "Who ….. of the dog when you go to America?",
+        translation: "Сен Америкаға кеткенде, итке кім қарайды?",
+        variants: ["is going to take care", "will take care", "will be taking care", "is taking care", "will be"],
+        correct: "is going to take care",
+        explanation: "Америкаға сапар жоспарына байланысты «итке кім қарайды?» сұрағында is going to take care (of) қолданылады."
+      },
+      {
+        id: 89,
+        question: "I see a man ___ the corner.",
+        translation: "Бұрышта тұрған бір ер адамды көріп тұрмын.",
+        variants: ["at", "in", "on", "under", "in front"],
+        correct: "at",
+        explanation: "«Бұрышта» мағынасында at the corner (немесе around the corner) қолданылады."
+      },
+      {
+        id: 90,
+        question: "She left _____ saying good bye.",
+        translation: "Ол қоштаспай кетіп қалды.",
+        variants: ["without", "not", "no", "didn`t", "doesn`t"],
+        correct: "without",
+        explanation: "«Қоштаспай кетіп қалды» — without + V-ing (without saying goodbye)."
+      },
+      {
+        id: 91,
+        question: "I ….. to a party tomorrow. Would you like to come?",
+        translation: "Ертең кешке кешке барамын. Барғың келе ме?",
+        variants: ["am going", "will be going", "will go", "will have gone", "is going"],
+        correct: "am going",
+        explanation: "Ертеңгі кешке бару жоспарланған/ұйымдастырылған іс ретінде Present Continuous (I am going) қолданылады."
+      },
+      {
+        id: 92,
+        question: "My young son _____ to read at the moment.",
+        translation: "Кішкентай ұлым қазір оқуды үйреніп жүр.",
+        variants: ["is learning", "is becoming", "is spending", "is learnt", "is climbing"],
+        correct: "is learning",
+        explanation: "At the moment («дәл қазіргі кезеңде оқуды үйреніп жүр») — Present Continuous (is learning)."
+      },
+      {
+        id: 93,
+        question: "We're _____ to have a surprise party for Harry.",
+        translation: "Біз Гарриге тосын кеш ұйымдастыруды жоспарлап жатырмыз.",
+        variants: ["planning", "want", "needing", "biting", "spending"],
+        correct: "planning",
+        explanation: "We're (we are) формасынан кейін жоспарлау мағынасында planning етістігі келеді."
+      },
+      {
+        id: 94,
+        question: "You can find more information on the company’s _____.",
+        translation: "Компанияның веб-сайтынан қосымша ақпарат таба аласыз.",
+        variants: ["website", "online", "search engine", "google", "network"],
+        correct: "website",
+        explanation: "Компания туралы толық ақпарат табатын интернет-ресурс — website (веб-сайт)."
+      },
+      {
+        id: 95,
+        question: "I don’t _____ to buy a new phone. This one’s perfectly good.",
+        translation: "Жаңа телефон сатып алудың қажеті жоқ. Мынау өте жақсы жұмыс істейді.",
+        variants: ["need", "hope", "learn", "get", "be"],
+        correct: "need",
+        explanation: "«Жаңа телефон сатып алудың қажеті жоқ» мағынасында don't need to қолданылады."
+      },
+      {
+        id: 96,
+        question: "Carla is 13. She’s _____ school.",
+        translation: "Карла 13 жаста. Ол мектепте оқиды.",
+        variants: ["at", "on", "with", "in", "about"],
+        correct: "at",
+        explanation: "Оқушы ретінде мектепте оқып жүргенін айтқанда at school қолданылады."
+      },
+      {
+        id: 97,
+        question: "She’s a _____. She works for The Times newspaper.",
+        translation: "Ол журналист. Ол The Times газетінде жұмыс істейді.",
+        variants: ["journalist", "teacher", "waitress", "vet", "dentist"],
+        correct: "journalist",
+        explanation: "Газетте жұмыс істейтін маман — journalist (журналист)."
+      },
+      {
+        id: 98,
+        question: "I don’t have a job. I’m _____.",
+        translation: "Менің жұмысым жоқ. Мен зейнеткермін.",
+        variants: ["retired", "doctor", "architect", "politician", "soldier"],
+        correct: "retired",
+        explanation: "Жұмысы жоқ / зейнетке шыққан адам өзін retired (зейнеткер) деп сипаттайды."
+      },
+      {
+        id: 99,
+        question: "Do you work _____ an office?",
+        translation: "Сіз кеңседе жұмыс істейсіз бе?",
+        variants: ["in", "on", "by", "at", "to"],
+        correct: "in",
+        explanation: "Кеңсенің ішінде жұмыс істеу мағынасында in an office (немесе at an office) қолданылады; мұнда ішкі кеңістік ретінде in дұрыс."
+      },
+      {
+        id: 100,
+        question: "David’s a _____. He works at an Italian restaurant.",
+        translation: "Дэвид даяшы. Ол итальян мейрамханасында жұмыс істейді.",
+        variants: ["waiter", "shop assistant", "bank manager", "waitress", "lawyer"],
+        correct: "waiter",
+        explanation: "David — ер адамның есімі, сондықтан мейрамханада қызмет көрсететін мамандық атауы — waiter (даяшы)."
+      }
+    ];
+
+    // =========================================================================
+    // 2. STORAGE KEYS & STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEYS = {
+      MASTERED: 'eng100_mastered_ids_v1',
+      MISSED_QUEUE: 'eng100_missed_queue_v1',
+      HISTORY: 'eng100_history_v1',
+      SESSION: 'eng100_active_session_v1',
+      THEME: 'eng100_theme_v1'
+    };
+
+    const SESSION_SIZE = 25;
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+    let state = {
+      masteredIds: [],
+      missedQueue: [],
+      history: [],
+      session: null,
+      theme: 'light'
+    };
+
+    let pendingConfirmCallback = null;
+
+    function safeGetJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw);
+      } catch (err) {
+        console.warn('Storage read error for', key, err);
+        return fallback;
+      }
+    }
+
+    function safeSetJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        console.warn('Storage write error for', key, err);
+      }
+    }
+
+    function loadPersistedState() {
+      state.masteredIds = safeGetJSON(STORAGE_KEYS.MASTERED, []);
+      state.missedQueue = safeGetJSON(STORAGE_KEYS.MISSED_QUEUE, []);
+      state.history = safeGetJSON(STORAGE_KEYS.HISTORY, []);
+      state.session = safeGetJSON(STORAGE_KEYS.SESSION, null);
+      state.theme = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
+      applyTheme(state.theme);
+    }
+
+    function persistAll() {
+      safeSetJSON(STORAGE_KEYS.MASTERED, state.masteredIds);
+      safeSetJSON(STORAGE_KEYS.MISSED_QUEUE, state.missedQueue);
+      safeSetJSON(STORAGE_KEYS.HISTORY, state.history);
+      safeSetJSON(STORAGE_KEYS.SESSION, state.session);
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      const root = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (theme === 'dark') {
+        root.classList.add('dark');
+        if (icon) icon.textContent = '☀️';
+      } else {
+        root.classList.remove('dark');
+        if (icon) icon.textContent = '🌙';
+      }
+      try {
+        localStorage.setItem(STORAGE_KEYS.THEME, theme);
+      } catch (_) {}
+    }
+
+    function showToast(message) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2800);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      pendingConfirmCallback = onConfirm;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      pendingConfirmCallback = null;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 3. SHUFFLING & 25-QUESTION SAMPLING ENGINE
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getQuestionById(id) {
+      return QUESTIONS_BANK.find((q) => q.id === id) || null;
+    }
+
+    function buildSessionQuestions(mode = 'standard', explicitIds = null) {
+      const masteredSet = new Set(state.masteredIds);
+      const selectedIds = [];
+      const selectedSet = new Set();
+      const prioritySet = new Set();
+
+      function addId(id, isPriority = false) {
+        if (selectedIds.length >= SESSION_SIZE) return;
+        if (!selectedSet.has(id) && getQuestionById(id)) {
+          selectedSet.add(id);
+          selectedIds.push(id);
+          if (isPriority) prioritySet.add(id);
+        }
+      }
+
+      if (Array.isArray(explicitIds) && explicitIds.length > 0) {
+        explicitIds.slice(0, SESSION_SIZE).forEach((id) => addId(id, true));
+      } else if (mode === 'mistakes') {
+        shuffleArray(state.missedQueue).forEach((id) => addId(id, true));
+        const unmastered = shuffleArray(QUESTIONS_BANK.filter((q) => !masteredSet.has(q.id)).map((q) => q.id));
+        unmastered.forEach((id) => addId(id, false));
+        if (selectedIds.length < SESSION_SIZE) {
+          const rest = shuffleArray(QUESTIONS_BANK.map((q) => q.id));
+          rest.forEach((id) => addId(id, false));
+        }
+      } else {
+        shuffleArray(state.missedQueue).forEach((id) => addId(id, true));
+
+        const unmastered = QUESTIONS_BANK.filter((q) => !masteredSet.has(q.id) && !selectedSet.has(q.id));
+        const buckets = [[], [], [], []];
+        unmastered.forEach((q) => {
+          const idx = Math.min(3, Math.floor((q.id - 1) / 25));
+          buckets[idx].push(q.id);
+        });
+        buckets.forEach((b, idx) => {
+          buckets[idx] = shuffleArray(b);
+        });
+
+        let addedInRound = true;
+        while (selectedIds.length < SESSION_SIZE && addedInRound) {
+          addedInRound = false;
+          for (let b = 0; b < 4 && selectedIds.length < SESSION_SIZE; b++) {
+            if (buckets[b].length > 0) {
+              addId(buckets[b].shift(), false);
+              addedInRound = true;
+            }
+          }
+        }
+
+        if (selectedIds.length < SESSION_SIZE) {
+          const remaining = shuffleArray(QUESTIONS_BANK.map((q) => q.id).filter((id) => !selectedSet.has(id)));
+          remaining.forEach((id) => addId(id, false));
+        }
+      }
+
+      const items = selectedIds.map((qId) => {
+        const bankQ = getQuestionById(qId);
+        return {
+          questionId: qId,
+          shuffledVariants: shuffleArray(bankQ.variants),
+          isPriority: prioritySet.has(qId),
+          userAnswer: null,
+          isCorrect: null
+        };
+      });
+
+      return {
+        id: 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        mode,
+        createdAt: new Date().toISOString(),
+        currentIndex: 0,
+        completed: false,
+        recordedToHistory: false,
+        items
+      };
+    }
+
+    function startNewTest(mode = 'standard', explicitIds = null) {
+      state.session = buildSessionQuestions(mode, explicitIds);
+      persistAll();
+      document.getElementById('summaryCard').classList.add('hidden');
+      document.getElementById('historyPanel').classList.add('hidden');
+      renderAll();
+      showToast(mode === 'mistakes' ? 'Қателермен жұмыс сессиясы басталды!' : 'Жаңа 25 сұрақтық тест басталды!');
+    }
+
+    // =========================================================================
+    // 4. ANSWERING, MASTERY & HISTORY LOGIC
+    // =========================================================================
+    function handleSelectOption(variantIndex) {
+      const session = state.session;
+      if (!session || !session.items[session.currentIndex]) return;
+
+      const item = session.items[session.currentIndex];
+      const bankQ = getQuestionById(item.questionId);
+      if (!bankQ) return;
+
+      const chosenVariant = item.shuffledVariants[variantIndex];
+      if (!chosenVariant) return;
+
+      const isCorrect = chosenVariant === bankQ.correct;
+      item.userAnswer = chosenVariant;
+      item.isCorrect = isCorrect;
+
+      const masteredSet = new Set(state.masteredIds);
+      if (isCorrect) {
+        masteredSet.add(bankQ.id);
+        state.missedQueue = state.missedQueue.filter((id) => id !== bankQ.id);
+      } else {
+        if (!state.missedQueue.includes(bankQ.id)) {
+          state.missedQueue.push(bankQ.id);
+        }
+      }
+      state.masteredIds = Array.from(masteredSet).sort((a, b) => a - b);
+
+      persistAll();
+      renderStats();
+      renderNavGrid();
+      renderCurrentQuestion();
+    }
+
+    function finalizeSession(showSummary = true) {
+      const session = state.session;
+      if (!session) return;
+
+      const total = session.items.length;
+      const correctCount = session.items.filter((i) => i.isCorrect === true).length;
+      const answeredCount = session.items.filter((i) => i.userAnswer !== null).length;
+
+      session.completed = true;
+
+      if (!session.recordedToHistory) {
+        session.recordedToHistory = true;
+        state.history.unshift({
+          sessionId: session.id,
+          mode: session.mode,
+          date: new Date().toISOString(),
+          correct: correctCount,
+          total,
+          answered: answeredCount,
+          questionIds: session.items.map((i) => i.questionId),
+          wrongIds: session.items.filter((i) => i.isCorrect === false).map((i) => i.questionId)
+        });
+        if (state.history.length > 50) {
+          state.history = state.history.slice(0, 50);
+        }
+      }
+
+      persistAll();
+      renderStats();
+
+      if (showSummary) {
+        renderSummaryCard(correctCount, total, answeredCount);
+      }
+    }
+
+    function renderSummaryCard(correctCount, total, answeredCount) {
+      const card = document.getElementById('summaryCard');
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById('summaryScoreTitle').textContent = `${correctCount} / ${total} дұрыс (${pct}%)`;
+      document.getElementById('summarySubtitle').textContent =
+        `Жауап берілгені: ${answeredCount}/${total} • Жалпы меңгерілгені: ${state.masteredIds.length}/100`;
+
+      const wrongItems = state.session.items.filter((i) => i.isCorrect === false);
+      const wrongListEl = document.getElementById('summaryWrongList');
+      const btnReviewWrong = document.getElementById('btnReviewWrong');
+
+      if (wrongItems.length === 0) {
+        btnReviewWrong.classList.add('hidden');
+        wrongListEl.innerHTML = `
+          <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-200 text-sm font-medium">
+            Керемет! Бұл сессияда қате жіберілген сұрақтар жоқ.
+          </div>
+        `;
+      } else {
+        btnReviewWrong.classList.remove('hidden');
+        wrongListEl.innerHTML =
+          `<div class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Қате жауап берілген сұрақтар (${wrongItems.length})</div>` +
+          wrongItems
+            .map((item) => {
+              const q = getQuestionById(item.questionId);
+              const sessionIdx = state.session.items.findIndex((x) => x.questionId === item.questionId);
+              return `
+                <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/70">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="text-sm font-bold text-slate-900 dark:text-white">
+                      #${sessionIdx + 1} (Q${q.id}): ${escapeHTML(q.question)}
+                    </div>
+                    <button
+                      type="button"
+                      onclick="jumpToQuestion(${sessionIdx})"
+                      class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 cursor-pointer"
+                    >
+                      Өту
+                    </button>
+                  </div>
+                  <div class="text-xs mt-1 text-slate-600 dark:text-slate-300 italic">
+                    ${escapeHTML(q.translation)}
+                  </div>
+                  <div class="text-xs mt-1.5 text-rose-700 dark:text-rose-300">
+                    Сіздің жауабыңыз: <span class="font-semibold">${escapeHTML(item.userAnswer || 'Жауап берілмеді')}</span>
+                  </div>
+                  <div class="text-xs mt-0.5 text-emerald-700 dark:text-emerald-300">
+                    Дұрыс жауап: <span class="font-semibold">${escapeHTML(q.correct)}</span>
+                  </div>
+                  <div class="text-xs mt-2 text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <span class="font-semibold">Түсіндірме:</span> ${escapeHTML(q.explanation)}
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+      }
+
+      card.classList.remove('hidden');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // =========================================================================
+    // 5. RENDERING UI COMPONENTS
+    // =========================================================================
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = String(str);
+      return div.innerHTML
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderStats() {
+      const masteredCount = state.masteredIds.length;
+      const pct = Math.round((masteredCount / QUESTIONS_BANK.length) * 100);
+
+      document.getElementById('statMastered').textContent = masteredCount;
+      document.getElementById('masteryProgressBar').style.width = `${pct}%`;
+
+      const missedCount = state.missedQueue.length;
+      document.getElementById('statMissedQueue').textContent = missedCount;
+      document.getElementById('missedCountPill').textContent = missedCount;
+
+      const session = state.session;
+      const total = session ? session.items.length : SESSION_SIZE;
+      const correct = session ? session.items.filter((i) => i.isCorrect === true).length : 0;
+      const answered = session ? session.items.filter((i) => i.userAnswer !== null).length : 0;
+
+      document.getElementById('statSessionCorrect').textContent = correct;
+      document.getElementById('statSessionTotal').textContent = `/ ${total} дұрыс`;
+      document.getElementById('statSessionAnswered').textContent = `Жауап берілді: ${answered}/${total}`;
+
+      const badge = document.getElementById('modeBadge');
+      if (session && session.mode === 'mistakes') {
+        badge.textContent = `Қателермен жұмыс (${total} сұрақ)`;
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+      } else {
+        badge.textContent = `${total} сұрақтық тест`;
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+      }
+
+      document.getElementById('statHistoryCount').textContent = state.history.length;
+      if (state.history.length > 0) {
+        const best = state.history.reduce((max, h) => {
+          const r = h.total > 0 ? h.correct / h.total : 0;
+          return r > max.ratio ? { ratio: r, label: `${h.correct}/${h.total}` } : max;
+        }, { ratio: -1, label: '—' });
+        document.getElementById('statBestScore').textContent = `Үздік: ${best.label}`;
+      } else {
+        document.getElementById('statBestScore').textContent = 'Үздік: —';
+      }
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById('navGrid');
+      const session = state.session;
+      if (!session) {
+        grid.innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = session.items
+        .map((item, idx) => {
+          const isCurrent = idx === session.currentIndex;
+          let colorClasses = 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700';
+
+          if (item.isCorrect === true) {
+            colorClasses = 'bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-600';
+          } else if (item.isCorrect === false) {
+            colorClasses = 'bg-rose-500 hover:bg-rose-600 text-white border-rose-600';
+          }
+
+          const activeRing = isCurrent ? 'ring-2 ring-indigo-600 dark:ring-indigo-400 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 font-extrabold' : 'font-semibold';
+
+          return `
+            <button
+              type="button"
+              onclick="jumpToQuestion(${idx})"
+              title="Сұрақ #${idx + 1} (Банктегі #Q${item.questionId})"
+              class="h-9 rounded-lg text-xs border transition flex items-center justify-center cursor-pointer ${colorClasses} ${activeRing}"
+            >
+              ${idx + 1}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function renderCurrentQuestion() {
+      const session = state.session;
+      if (!session || !session.items.length) return;
+
+      const idx = session.currentIndex;
+      const item = session.items[idx];
+      const bankQ = getQuestionById(item.questionId);
+      if (!bankQ) return;
+
+      document.getElementById('qPositionLabel').textContent = `Сұрақ ${idx + 1} / ${session.items.length}`;
+      document.getElementById('qBankIdLabel').textContent = `#Q${bankQ.id}`;
+
+      const priorityTag = document.getElementById('qPriorityTag');
+      if (item.isPriority || state.missedQueue.includes(bankQ.id)) {
+        priorityTag.classList.remove('hidden');
+      } else {
+        priorityTag.classList.add('hidden');
+      }
+
+      document.getElementById('questionText').textContent = bankQ.question;
+      document.getElementById('questionTranslation').textContent = bankQ.translation || '';
+
+      const variantsList = document.getElementById('variantsList');
+      const hasAnswered = item.userAnswer !== null;
+
+      variantsList.innerHTML = item.shuffledVariants
+        .map((variant, vIdx) => {
+          const letter = LETTERS[vIdx] || String(vIdx + 1);
+          const isChosen = item.userAnswer === variant;
+          const isRightOption = variant === bankQ.correct;
+
+          let btnStyle =
+            'bg-slate-50 hover:bg-indigo-50/70 dark:bg-slate-800/70 dark:hover:bg-indigo-950/40 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100';
+          let badgeStyle =
+            'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200';
+
+          if (hasAnswered) {
+            if (isRightOption) {
+              btnStyle =
+                'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-950 dark:text-emerald-100';
+              badgeStyle = 'bg-emerald-600 border-emerald-600 text-white';
+            } else if (isChosen && !isRightOption) {
+              btnStyle =
+                'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-950 dark:text-rose-100';
+              badgeStyle = 'bg-rose-600 border-rose-600 text-white';
+            } else {
+              btnStyle =
+                'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 opacity-80';
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="handleSelectOption(${vIdx})"
+              class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-center gap-3.5 cursor-pointer ${btnStyle}"
+            >
+              <span class="w-8 h-8 rounded-lg border font-bold text-xs sm:text-sm flex items-center justify-center shrink-0 ${badgeStyle}">
+                ${letter}
+              </span>
+              <span class="text-sm sm:text-base font-medium leading-snug flex-1">${escapeHTML(variant)}</span>
+              ${hasAnswered && isRightOption ? '<span class="text-emerald-600 dark:text-emerald-400 font-bold text-sm">✓</span>' : ''}
+              ${hasAnswered && isChosen && !isRightOption ? '<span class="text-rose-600 dark:text-rose-400 font-bold text-sm">✕</span>' : ''}
+            </button>
+          `;
+        })
+        .join('');
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      if (hasAnswered) {
+        feedbackBox.classList.remove('hidden');
+        const iconEl = document.getElementById('feedbackIcon');
+        const titleEl = document.getElementById('feedbackTitle');
+        const correctLineEl = document.getElementById('feedbackCorrectLine');
+        const expEl = document.getElementById('feedbackExplanation');
+
+        if (item.isCorrect) {
+          feedbackBox.className =
+            'mt-5 rounded-xl p-4 border bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-100';
+          iconEl.textContent = '✅';
+          titleEl.textContent = 'Дұрыс жауап!';
+          correctLineEl.innerHTML = 'Бұл сұрақ <span class="font-semibold">меңгерілген</span> сұрақтар қатарына қосылды.';
+        } else {
+          feedbackBox.className =
+            'mt-5 rounded-xl p-4 border bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800 text-rose-950 dark:text-rose-100';
+          iconEl.textContent = '❌';
+          titleEl.textContent = 'Қате жауап';
+          correctLineEl.innerHTML = `Дұрыс нұсқа: <span class="font-bold underline">${escapeHTML(bankQ.correct)}</span> • Сұрақ қайталау тізіміне сақталды.`;
+        }
+        expEl.textContent = bankQ.explanation;
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      document.getElementById('btnPrev').disabled = idx <= 0;
+      const btnNext = document.getElementById('btnNext');
+      if (idx >= session.items.length - 1) {
+        btnNext.textContent = 'Нәтижені көру ✓';
+        btnNext.disabled = false;
+      } else {
+        btnNext.textContent = 'Келесі →';
+        btnNext.disabled = false;
+      }
+    }
+
+    function renderHistoryPanel() {
+      const listEl = document.getElementById('historyList');
+      if (!state.history.length) {
+        listEl.innerHTML = `
+          <div class="text-sm text-slate-500 dark:text-slate-400 py-6 text-center">
+            Әзірге сақталған тест нәтижелері жоқ. Сессияны аяқтаған соң нәтиже мұнда көрінеді.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = state.history
+        .map((entry, idx) => {
+          const dt = new Date(entry.date);
+          const formattedDate = isNaN(dt.getTime())
+            ? entry.date
+            : dt.toLocaleString('kk-KZ', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+              });
+          const pct = entry.total > 0 ? Math.round((entry.correct / entry.total) * 100) : 0;
+          const modeLabel = entry.mode === 'mistakes' ? 'Қателермен жұмыс' : '25 сұрақтық тест';
+
+          return `
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-bold text-slate-900 dark:text-white">#${state.history.length - idx} • ${modeLabel}</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full font-semibold ${
+                    pct >= 80
+                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                      : pct >= 50
+                      ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                      : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
+                  }">
+                    ${entry.correct} / ${entry.total} (${pct}%)
+                  </span>
+                </div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  ${formattedDate} • Жауап берілгені: ${entry.answered}/${entry.total}
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="retakeHistorySession(${idx})"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shrink-0 cursor-pointer"
+              >
+                Қайта тапсыру
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function retakeHistorySession(historyIndex) {
+      const entry = state.history[historyIndex];
+      if (!entry || !Array.isArray(entry.questionIds) || !entry.questionIds.length) return;
+      startNewTest('standard', entry.questionIds);
+    }
+
+    function jumpToQuestion(index) {
+      const session = state.session;
+      if (!session) return;
+      if (index < 0 || index >= session.items.length) return;
+      session.currentIndex = index;
+      persistAll();
+      renderNavGrid();
+      renderCurrentQuestion();
+      document.getElementById('questionCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderAll() {
+      renderStats();
+      renderNavGrid();
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadPersistedState();
+
+      if (!state.session || !Array.isArray(state.session.items) || state.session.items.length === 0) {
+        state.session = buildSessionQuestions('standard');
+        persistAll();
+      }
+
+      renderAll();
+
+      document.getElementById('btnNewTest').addEventListener('click', () => {
+        startNewTest('standard');
+      });
+
+      document.getElementById('btnMistakesDrill').addEventListener('click', () => {
+        if (state.missedQueue.length === 0) {
+          showToast('Қазір қайталау қажет қате сұрақтар тізімі бос!');
+          return;
+        }
+        startNewTest('mistakes');
+      });
+
+      document.getElementById('btnHistory').addEventListener('click', () => {
+        const panel = document.getElementById('historyPanel');
+        const isHidden = panel.classList.contains('hidden');
+        if (isHidden) {
+          renderHistoryPanel();
+          panel.classList.remove('hidden');
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('btnCloseHistory').addEventListener('click', () => {
+        document.getElementById('historyPanel').classList.add('hidden');
+      });
+
+      document.getElementById('btnReset').addEventListener('click', () => {
+        openConfirmModal(
+          'Прогресті толық тазарту',
+          'Меңгерілген сұрақтар, қателер тізімі, нәтиже тарихы және ағымдағы сессия өшіріледі. Жалғастыру керек пе?',
+          () => {
+            state.masteredIds = [];
+            state.missedQueue = [];
+            state.history = [];
+            state.session = buildSessionQuestions('standard');
+            persistAll();
+            document.getElementById('summaryCard').classList.add('hidden');
+            document.getElementById('historyPanel').classList.add('hidden');
+            renderAll();
+            showToast('Барлық прогресс тазартылды, жаңа тест басталды.');
+          }
+        );
+      });
+
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      document.getElementById('btnToggleTranslation').addEventListener('click', () => {
+        const transEl = document.getElementById('questionTranslation');
+        if (transEl) {
+          transEl.classList.toggle('hidden');
+        }
+      });
+
+      document.getElementById('btnPrev').addEventListener('click', () => {
+        if (!state.session) return;
+        jumpToQuestion(state.session.currentIndex - 1);
+      });
+
+      document.getElementById('btnNext').addEventListener('click', () => {
+        const session = state.session;
+        if (!session) return;
+        if (session.currentIndex < session.items.length - 1) {
+          jumpToQuestion(session.currentIndex + 1);
+        } else {
+          finalizeSession(true);
+        }
+      });
+
+      document.getElementById('btnFinishSession').addEventListener('click', () => {
+        finalizeSession(true);
+      });
+
+      document.getElementById('btnReviewWrong').addEventListener('click', () => {
+        const session = state.session;
+        if (!session) return;
+        const firstWrongIdx = session.items.findIndex((i) => i.isCorrect === false);
+        if (firstWrongIdx !== -1) {
+          jumpToQuestion(firstWrongIdx);
+        }
+      });
+
+      document.getElementById('btnStartNextFromSummary').addEventListener('click', () => {
+        startNewTest('standard');
+      });
+
+      document.getElementById('modalCancel').addEventListener('click', closeConfirmModal);
+      document.getElementById('modalConfirm').addEventListener('click', () => {
+        const cb = pendingConfirmCallback;
+        closeConfirmModal();
+        if (typeof cb === 'function') cb();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        const modal = document.getElementById('confirmModal');
+        if (modal && !modal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeConfirmModal();
+          return;
+        }
+
+        const key = e.key.toUpperCase();
+        const letterIdx = LETTERS.indexOf(key);
+        if (letterIdx !== -1) {
+          const session = state.session;
+          const item = session && session.items[session.currentIndex];
+          if (item && letterIdx < item.shuffledVariants.length) {
+            e.preventDefault();
+            handleSelectOption(letterIdx);
+          }
+          return;
+        }
+
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          if (state.session && state.session.currentIndex > 0) {
+            jumpToQuestion(state.session.currentIndex - 1);
+          }
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          if (state.session && state.session.currentIndex < state.session.items.length - 1) {
+            jumpToQuestion(state.session.currentIndex + 1);
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
