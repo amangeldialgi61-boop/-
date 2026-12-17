@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>100 Сұрақ — Ағылшын Тілі Мини-Тренажері</title>
+  <title>Физика — мини тренажер</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Inter Font -->
@@ -26,7 +26,7 @@
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
-    /* Subtle scrollbar for history modal/drawer */
+    /* Жұқа скроллбар */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -38,29 +38,29 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
-  <!-- Main App Container -->
+  <!-- Негізгі контейнер -->
   <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
-    <!-- Top Header -->
+    <!-- Жоғарғы тақырып панелі -->
     <header class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm mb-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-1">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
-              1 курс • ВТПО, РЭТ, ПИ26
+              75 сұрақ • Физика
             </span>
             <span id="modeBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
               25 сұрақтық тест
             </span>
           </div>
           <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            Ағылшын Тілі Мини-Тренажері (100 Сұрақ)
+            Физика — мини тренажер
           </h1>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Әр сессияда 25 сұрақ • Қатеге қазақша түсіндірме • Автоматты сақтау
+            Әр сессияда 25 сұрақ • Формула мен қазақша талдау • Автоматты сақтау
           </p>
         </div>
 
-        <!-- Action Buttons -->
+        <!-- Басқару батырмалары -->
         <div class="flex flex-wrap items-center gap-2">
           <button
             id="btnNewTest"
@@ -103,13 +103,13 @@
         </div>
       </div>
 
-      <!-- Mastery & Session Stats Bar -->
+      <!-- 4 карточкалық статистика жолағы -->
       <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3">
           <div class="text-xs text-slate-500 dark:text-slate-400">Меңгерілген сұрақтар</div>
           <div class="mt-0.5 flex items-baseline gap-1.5">
             <span id="statMastered" class="text-lg font-bold text-emerald-600 dark:text-emerald-400">0</span>
-            <span class="text-xs text-slate-400">/ 100</span>
+            <span class="text-xs text-slate-400">/ 75</span>
           </div>
           <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mt-2 overflow-hidden">
             <div id="masteryProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -145,7 +145,7 @@
       </div>
     </header>
 
-    <!-- Quick-Jump Navigation Panel (1-25) -->
+    <!-- Жылдам өту навигациясы (1-25) -->
     <section aria-label="Сұрақтарға жылдам өту" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4 shadow-sm mb-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
         <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -161,9 +161,9 @@
       <div id="navGrid" class="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-13 lg:grid-cols-25 gap-1.5"></div>
     </section>
 
-    <!-- Active Question Card -->
+    <!-- Ағымдағы сұрақ карточкасы -->
     <main id="questionCard" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm mb-4">
-      <!-- Question Meta -->
+      <!-- Сұрақ метадеректері -->
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
         <div class="flex items-center gap-2">
           <span id="qPositionLabel" class="text-sm font-bold text-indigo-600 dark:text-indigo-400">Сұрақ 1 / 25</span>
@@ -173,33 +173,39 @@
           </span>
         </div>
         <div class="text-xs text-slate-400 hidden sm:block">
-          Пернелер: <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">A</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">E</kbd>, <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">←</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">→</kbd>
+          Пернелер: <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">A</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">D</kbd>, <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">←</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">→</kbd>
         </div>
       </div>
 
-      <!-- Question Text -->
+      <!-- Сұрақ мәтіні -->
       <h2 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug mb-5"></h2>
 
-      <!-- Variants Container -->
+      <!-- Жауап нұсқалары -->
       <div id="variantsList" class="space-y-2.5"></div>
 
-      <!-- Feedback & Kazakh Explanation Box -->
+      <!-- Жауап түсіндірмесі мен формула -->
       <div id="feedbackBox" class="hidden mt-5 rounded-xl p-4 border transition-all">
         <div class="flex items-start gap-3">
           <div id="feedbackIcon" class="text-xl leading-none mt-0.5"></div>
           <div class="flex-1 min-w-0">
             <div id="feedbackTitle" class="font-bold text-sm sm:text-base"></div>
             <div id="feedbackCorrectLine" class="text-xs sm:text-sm mt-1"></div>
-            <div class="mt-2.5 pt-2.5 border-t border-black/10 dark:border-white/10">
-              <div class="text-xs font-bold uppercase tracking-wider opacity-80 mb-1">Түсіндірме</div>
-              <p id="feedbackExplanation" class="text-xs sm:text-sm leading-relaxed"></p>
+            <div class="mt-2.5 pt-2.5 border-t border-black/10 dark:border-white/10 space-y-1.5">
+              <div class="text-xs sm:text-sm leading-relaxed">
+                <span class="font-bold text-indigo-700 dark:text-indigo-300">Формула / Ереже:</span>
+                <span id="feedbackRule" class="font-medium ml-1"></span>
+              </div>
+              <div class="text-xs sm:text-sm leading-relaxed">
+                <span class="font-bold opacity-90">Талдау:</span>
+                <span id="feedbackAnalysis" class="ml-1"></span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Prev / Next Navigation Buttons -->
-      <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+      <!-- Алдыңғы / Аяқтау / Келесі батырмалары -->
+      <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <button
           id="btnPrev"
           type="button"
@@ -226,7 +232,7 @@
       </div>
     </main>
 
-    <!-- Session Summary Card (Shown when finished or toggled) -->
+    <!-- Сессия қорытындысы -->
     <section id="summaryCard" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm mb-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
         <div>
@@ -252,11 +258,11 @@
         </div>
       </div>
 
-      <!-- Wrong Questions Breakdown -->
+      <!-- Қате сұрақтар тізімі -->
       <div id="summaryWrongList" class="mt-4 space-y-3"></div>
     </section>
 
-    <!-- History Modal / Panel -->
+    <!-- Нәтиже тарихы панелі -->
     <section id="historyPanel" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm mb-4">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
         <div>
@@ -275,8 +281,8 @@
     </section>
   </div>
 
-  <!-- Custom Toast / Confirmation Modal (No alert/confirm) -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+  <!-- Растау модалы (alert/confirm орнына) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl">
       <h4 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Растау</h4>
       <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed"></p>
@@ -299,783 +305,113 @@
     </div>
   </div>
 
-  <!-- Toast Banner -->
+  <!-- Toast хабарламасы -->
   <div id="toastBanner" class="fixed bottom-4 right-4 z-50 hidden max-w-sm bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg"></div>
 
   <script>
     // =========================================================================
-    // 1. COMPLETE 100-QUESTION BANK FROM "1 курсВТПО,РЭТ,ПИ26.doc"
+    // 1. ФИЗИКАДАН 75 СҰРАҚТЫҚ ТОЛЫҚ БАЗА (index.html-ден сөзбе-сөз)
     // =========================================================================
-    const QUESTIONS_BANK = [
-      {
-        id: 1,
-        question: "Choose the correct one",
-        variants: [
-          "We have English classes twice a week.",
-          "We has English classes twice a week.",
-          "Twice a week we have English classes.",
-          "We twice a week have English classes.",
-          "We have English classes two a week."
-        ],
-        correct: "We have English classes twice a week.",
-        explanation: "Мезгіл пысықтауышы (twice a week) ағылшын тілінде көбіне сөйлемнің соңында келеді, ал We есімдігімен Present Simple-да have етістігі қолданылады."
-      },
-      {
-        id: 2,
-        question: "Have you been to London? (ever)",
-        variants: [
-          "Have you ever been to London?",
-          "Have ever you been to London?",
-          "Have you been ever to London?",
-          "Ever have you been to London?",
-          "Have you been to London ever?"
-        ],
-        correct: "Have you ever been to London?",
-        explanation: "Present Perfect сұраулы сөйлемінде ever үстеуі бастауыштан (you) кейін және негізгі етістіктің III формасының (been) алдында тұрады."
-      },
-      {
-        id: 3,
-        question: "Our friends must write tests. (often)",
-        variants: [
-          "Our friends must often write tests",
-          "Our friends often must write tests",
-          "Often our friends must write tests",
-          "Our friends must write tests often",
-          "Our often friends must write tests"
-        ],
-        correct: "Our friends must often write tests",
-        explanation: "Жиілік үстеуі (often) модаль етістіктен (must) кейін және негізгі етістіктің (write) алдында қойылады."
-      },
-      {
-        id: 4,
-        question: "They go swimming in the lake. (sometimes)",
-        variants: [
-          "They sometimes go swimming in the lake",
-          "They go sometimes swimming in the lake",
-          "They go swimming sometimes in the lake",
-          "They go swimming in the lake sometimes",
-          "They go swimming in sometimes the lake"
-        ],
-        correct: "They sometimes go swimming in the lake",
-        explanation: "Sometimes үстеуі қалыпты етістіктің (go) алдында (немесе сөйлем басында/соңында) тұрады; go + V-ing тіркесінің арасын бөлмейді."
-      },
-      {
-        id: 5,
-        question: "The weather is bad in November. (always)",
-        variants: [
-          "The weather is always bad in November.",
-          "The weather is bad in always November.",
-          "Always the weather is bad in November.",
-          "The weather is bad always in November.",
-          "The weather is bad in November always."
-        ],
-        correct: "The weather is always bad in November.",
-        explanation: "Always үстеуі to be етістігінің (is) ДӘЛ КЕЙІНІНДЕ тұрады."
-      },
-      {
-        id: 6,
-        question: "Peggy and Frank are late. (usually)",
-        variants: [
-          "Peggy and Frank are usually late.",
-          "Peggy and Frank are late usually.",
-          "Peggy and Frank usually are late.",
-          "Usually Peggy and Frank are late.",
-          "Peggy usually and Frank are late."
-        ],
-        correct: "Peggy and Frank are usually late.",
-        explanation: "Usually жиілік үстеуі to be етістігінің (are) кейін қойылады."
-      },
-      {
-        id: 7,
-        question: "I have met him before. (never)",
-        variants: [
-          "I have never met him before.",
-          "I never have met him before.",
-          "I have met never him before.",
-          "Never I have met him before.",
-          "I have met him before never."
-        ],
-        correct: "I have never met him before.",
-        explanation: "Present Perfect шағында never үстеуі көмекші етістік (have) пен негізгі етістіктің III формасының (met) ортасында тұрады."
-      },
-      {
-        id: 8,
-        question: "John watches TV. (seldom)",
-        variants: [
-          "John seldom watches TV.",
-          "Seldom John watches TV.",
-          "John watches seldom TV.",
-          "John watches TV seldom.",
-          "TV John watches seldom."
-        ],
-        correct: "John seldom watches TV.",
-        explanation: "Seldom (сирек) үстеуі негізгі етістіктің (watches) алдында келеді."
-      },
-      {
-        id: 9,
-        question: "She will love him. (always)",
-        variants: [
-          "She will always love him.",
-          "She will love always him.",
-          "She always will love him.",
-          "She will love him always.",
-          "Always she will love him."
-        ],
-        correct: "She will always love him.",
-        explanation: "Күрделі етістік формасында (will love) always үстеуі бірінші көмекші/модаль етістіктен (will) кейін қойылады."
-      },
-      {
-        id: 10,
-        question: "______ don't you do your home task?",
-        variants: ["Why", "Where", "What", "When", "How"],
-        correct: "Why",
-        explanation: "Себебін сұрау үшін «Неге...?» мағынасында Why сұрау есімдігі қолданылады."
-      },
-      {
-        id: 11,
-        question: "Pete … married, but he doesn't have children.",
-        variants: ["is", "been", "are", "were", "am"],
-        correct: "is",
-        explanation: "Жекеше 3-жақтағы Pete бастауышымен және қазіргі шақтағы жалғасымен (doesn't have) is формасы үйлеседі."
-      },
-      {
-        id: 12,
-        question: "They … a big house by the sea.",
-        variants: ["have", "having", "has", "are have", "hasn’t"],
-        correct: "have",
-        explanation: "Көпше түрдегі They есімдігімен Present Simple шағында «ие болу» мағынасында have қолданылады."
-      },
-      {
-        id: 13,
-        question: "More women … these days.",
-        variants: ["are working", "is working", "was working", "were worked", "are worked"],
-        correct: "are working",
-        explanation: "These days (қазіргі күндері) уақытша үрдісті білдіреді, ал more women көпше түрде тұрғандықтан are working дұрыс."
-      },
-      {
-        id: 14,
-        question: "… were you yesterday? I called you many times.",
-        variants: ["Where", "Why", "What", "When", "How many"],
-        correct: "Where",
-        explanation: "«Кеше қайда болдың? Мен саған көп рет қоңырау шалдым» мағынасында орынды сұрайтын Where сөзі келеді."
-      },
-      {
-        id: 15,
-        question: "After I … school, I took a job on the railways.",
-        variants: ["left", "leave", "was left", "am leave", "leaved"],
-        correct: "left",
-        explanation: "Өткен шақтағы оқиғалар тізбегі (took) сақталып тұр; leave етістігінің бұрыс өткен шағы — left."
-      },
-      {
-        id: 16,
-        question: "I … a new computer last week, so I can work at home.",
-        variants: ["bought", "buyed", "buy", "have bought", "will buy"],
-        correct: "bought",
-        explanation: "Last week (өткен аптада) — аяқталған өткен шақ (Past Simple) белгісі; buy етістігінің II формасы — bought (buyed қате)."
-      },
-      {
-        id: 17,
-        question: "… time do you spend on home work?",
-        variants: ["How much", "How many", "What", "When", "How long"],
-        correct: "How much",
-        explanation: "Time (уақыт) саналмайтын зат есім болғандықтан, мөлшерін сұрау үшін How much қолданылады."
-      },
-      {
-        id: 18,
-        question: "We can't play tennis because it … . .",
-        variants: ["is raining", "rain", "was rained", "rains", "were raining"],
-        correct: "is raining",
-        explanation: "Қазір теннис ойнай алмаудың себебі — дәл қазір жаңбыр жауып тұрғаны (Present Continuous: it is raining)."
-      },
-      {
-        id: 19,
-        question: "I … have to get up early on Sundays, I can stay in bed late.",
-        variants: ["don’t", "haven’t", "did", "do", "didn’t"],
-        correct: "don’t",
-        explanation: "«Жексенбіде ерте тұрудың қажеті жоқ» мағынасында I don't have to құрылымы қолданылады."
-      },
-      {
-        id: 20,
-        question: "… you have a nice time yesterday?",
-        variants: ["Did", "Have", "Had", "Was", "Does"],
-        correct: "Did",
-        explanation: "Yesterday (кеше) — Past Simple; сұраулы сөйлем құру үшін негізгі етістіктің (have) алдына Did көмекші етістігі қойылады."
-      },
-      {
-        id: 21,
-        question: "What … you … after you got home?",
-        variants: ["did, do", "do, do", "are, do", "have, do", "were, do"],
-        correct: "did, do",
-        explanation: "After you got home өткен шақта болғандықтан, сұраулы сөйлемде What did you do? (Не істедің?) қолданылады."
-      },
-      {
-        id: 22,
-        question: "He's going to Spain, … he’s learning Spanish.",
-        variants: ["so", "but", "although", "because", "unfortunately"],
-        correct: "so",
-        explanation: "Испанияға бару жоспарының нәтижесі/себеп-салдары ретінде «сондықтан» мағынасында so жалғаулығы келеді."
-      },
-      {
-        id: 23,
-        question: "He passed all his exams … he worked hard.",
-        variants: ["because", "however", "but", "so", "while"],
-        correct: "because",
-        explanation: "Емтихандарды тапсыруының себебін («өйткені ол көп еңбектенді») білдіру үшін because қолданылады."
-      },
-      {
-        id: 24,
-        question: "She's very quiet, … I'm a lot more sociable.",
-        variants: ["but", "however", "because", "so", "while"],
-        correct: "but",
-        explanation: "Екі қарама-қарсы ойды («ол өте тұйық, бірақ мен әлдеқайда ашықпын») байланыстыру үшін but жалғаулығы дұрыс."
-      },
-      {
-        id: 25,
-        question: "When Sally was at school, she … in a football team.",
-        variants: ["played", "play", "was played", "plays", "playing"],
-        correct: "played",
-        explanation: "Өткен шақтағы тұрақты әрекет/факт (When Sally was at school) Past Simple-да played етістігімен беріледі."
-      },
-      {
-        id: 26,
-        question: "When George was young, he always … to school.",
-        variants: ["walked", "walking", "was walk", "walk", "walks"],
-        correct: "walked",
-        explanation: "Өткен шақтағы қайталанатын әрекет (When George was young... always) Past Simple-да walked түрінде айтылады."
-      },
-      {
-        id: 27,
-        question: "When we arrived at the party, guests … . .",
-        variants: ["were dancing", "are dancing", " dances", "dance", "dancing"],
-        correct: "were dancing",
-        explanation: "Өткен шақтағы бір мезетте (arrived) жүріп жатқан іс-әрекет Past Continuous-та (guests were dancing) беріледі."
-      },
-      {
-        id: 28,
-        question: "He saw the accident, when he … home after work.",
-        variants: ["was coming", "is coming", "come", "were coming", "comes"],
-        correct: "was coming",
-        explanation: "Жұмыстан үйге қайтып келе жатқан процестің үстінде (Past Continuous: he was coming) кенеттен апатты көрді (saw)."
-      },
-      {
-        id: 29,
-        question: "I didn't see their faces, because they … masks.",
-        variants: ["were wearing", "weared", "wore", "are wearing", "wearing"],
-        correct: "were wearing",
-        explanation: "Өткен шақта беттерін көрмеу себебі — сол сәтте бетперде тағып тұрғандықтары (were wearing)."
-      },
-      {
-        id: 30,
-        question: "I met Susan while I … at the bus stop.",
-        variants: ["was waiting", "waited", "am waiting", "wait", "waiting"],
-        correct: "was waiting",
-        explanation: "While (—п жатқанда) жалғаулығынан кейін созылмалы іс-әрекет Past Continuous-та (I was waiting) қолданылады."
-      },
-      {
-        id: 31,
-        question: "Yesterday I … an argument with my boss.",
-        variants: ["had", "have", "are having", "was having", "am have"],
-        correct: "had",
-        explanation: "Yesterday (кеше) болған нақты оқиға Past Simple-да had формасымен беріледі."
-      },
-      {
-        id: 32,
-        question: "When we went to the park, they … the windows open.",
-        variants: ["left", "were leaving", "leave", "are leaving", "didn’t leaved"],
-        correct: "left",
-        explanation: "Саябаққа барған кезде терезелерді ашық қалдырып кеткені — аяқталған өткен әрекет (left)."
-      },
-      {
-        id: 33,
-        question: "Tracy waited .....the bus station for an hour.",
-        variants: ["at", "under", "across", "into", "on"],
-        correct: "at",
-        explanation: "Автобус бекеті/аялдамасы сияқты нүктелік орында күту мағынасында at предлогы қолданылады."
-      },
-      {
-        id: 34,
-        question: "You can get there ..... bus or ..... foot.",
-        variants: ["by / on", "with /with", "on / on", "by / by", "on / by"],
-        correct: "by / on",
-        explanation: "Көлік түрімен жүруде by bus, ал жаяу жүруде тұрақты түрде on foot айтылады."
-      },
-      {
-        id: 35,
-        question: "We … having a holiday soon.",
-        variants: ["are", "can", "want", "would like", "are going to"],
-        correct: "are",
-        explanation: "Жоспарланған алдағы уақытты білдіру үшін Present Continuous (We are having a holiday soon) қолданылады."
-      },
-      {
-        id: 36,
-        question: "We … planning to set up a new company.",
-        variants: ["are", "are going to", "promise", "think", "would love"],
-        correct: "are",
-        explanation: "We бастауышынан кейін plan етістігінің -ing формасымен (planning) Present Continuous құру үшін are көмекші етістігі қажет."
-      },
-      {
-        id: 37,
-        question: "What … … after this course?.",
-        variants: ["are you planning to do", "would like you", "are you going to", "you can", "you think"],
-        correct: "are you planning to do",
-        explanation: "Сұраулы сөйлемде «Осы курстан кейін не істеуді жоспарлап жүрсің?» деп толық сұрау құрайтын нұсқа — are you planning to do."
-      },
-      {
-        id: 38,
-        question: "I … to find a job.",
-        variants: ["hope", "enjoy", "am thinking of", "can", "loving"],
-        correct: "hope",
-        explanation: "Hope етістігінен кейін to + инфинитив (to find) қолданылады (enjoy пен am thinking of-тан кейін -ing келеді)."
-      },
-      {
-        id: 39,
-        question: "Soon holidays! Where … this summer?",
-        variants: ["are you going", "shall you go", "you are going", "plan you go", "are you plan"],
-        correct: "are you going",
-        explanation: "Жазғы демалыс жоспары туралы сұрауда сұраулы сөз тәртібі сақталып, Where are you going? қолданылады."
-      },
-      {
-        id: 40,
-        question: "We … seeing you again next holiday.",
-        variants: ["are looking forward to", "want to", "would love to", "want", "are looking forward"],
-        correct: "are looking forward to",
-        explanation: "Look forward to тіркесіндегі to — предлог, сондықтан одан кейін етістіктің -ing формасы (seeing) келеді."
-      },
-      {
-        id: 41,
-        question: "Is she writing to Leonardo di Caprio?. – Yes, she is in love with ….. !",
-        variants: ["him", "her", "his", "he", "that"],
-        correct: "him",
-        explanation: "Предлогтан (with) кейін және ер адамға сілтеп тұрғандықтан, толықтауыш септіктегі him есімдігі қолданылады."
-      },
-      {
-        id: 42,
-        question: "I can’t understand ….. when she speaks German with ….. .",
-        variants: ["her / me", "him / me", "us / it", "they / me", "- / me"],
-        correct: "her / me",
-        explanation: "Мәтінмәндегі әйел адамға (she) сілтеп understand етістігінен кейін her, ал with предлогынан кейін me қолданылады."
-      },
-      {
-        id: 43,
-        question: "The level, when water _____ at sea, is 212 degrees Fahrenheit.",
-        variants: ["boils", "is boiling", "boiled", "to boil", "will boil"],
-        correct: "boils",
-        explanation: "Жалпы ғылыми факт/заңдылық Present Simple шағында беріледі; water үшін boils формасы дұрыс."
-      },
-      {
-        id: 44,
-        question: "I … tomatoes and potatos in my garden.",
-        variants: ["usually grow", "am usually growing", "grows", "is growing", "am grow"],
-        correct: "usually grow",
-        explanation: "Usually және бақтағы тұрақты іс-әрекет Present Simple-да I grow түрінде қолданылады."
-      },
-      {
-        id: 45,
-        question: "Do you speak English? I …. My brother is teaching me.",
-        variants: ["am learning", "learn", "learns", "learning", "are learning"],
-        correct: "am learning",
-        explanation: "Ағасы қазір үйретіп жатқан уақытша процесс Present Continuous-та I am learning деп беріледі."
-      },
-      {
-        id: 46,
-        question: "I would like to lose weight, so I … supper this week.",
-        variants: ["do not eat", "am not eating", "not eat", "does’t eat", "don’t eated"],
-        correct: "do not eat",
-        explanation: "Осы аптадағы/әдеттегі тәртіп ретінде I do not eat нұсқасы грамматикалық жағынан дұрыс."
-      },
-      {
-        id: 47,
-        question: "Tom is in Warsaw at the moment. He … at the Mariott Hotel.",
-        variants: ["is staying", "stays", "stay", "are staying", "staying"],
-        correct: "is staying",
-        explanation: "At the moment (дәл қазіргі сәтте) уақытша тұруды білдіру үшін Present Continuous (He is staying) қолданылады."
-      },
-      {
-        id: 48,
-        question: "Can you see those people? I wonder what … about.",
-        variants: ["they are talking", "do they talk", "are they talk", "does’n talking", "talk"],
-        correct: "they are talking",
-        explanation: "Жанама сұрақта (I wonder what...) сұраулы инверсия болмай, түзу сөз тәртібімен they are talking қолданылады."
-      },
-      {
-        id: 49,
-        question: "He is amazingly talented at languages. He … seven languages very well.",
-        variants: ["speaks", "is speaking", "speak", "are speaking", "speaking"],
-        correct: "speaks",
-        explanation: "Тұрақты қабілет/дағды Present Simple-да беріледі; He үшін speaks қолданылады."
-      },
-      {
-        id: 50,
-        question: "Usually I … at 3.00, but this month I have worked until 5.00 to earn more money.",
-        variants: ["finish", "am finishing", "finishes", "is finish", "are finishing"],
-        correct: "finish",
-        explanation: "Usually (әдетте) күнделікті әдетті білдіреді, сондықтан I finish қолданылады."
-      },
-      {
-        id: 51,
-        question: "Kelly knows ….. about computers. She is a computer programmer.",
-        variants: ["everything", "something", "anything", "some", "any"],
-        correct: "everything",
-        explanation: "Бағдарламашы болғандықтан, компьютер туралы «бәрін біледі» мағынасында everything дұрыс."
-      },
-      {
-        id: 52,
-        question: "Will you give me ….. to drink, please? I'm thirsty.",
-        variants: ["something", "anything", "nothing", "some", "no"],
-        correct: "something",
-        explanation: "Сыпайы өтініш/ұсыныс сұрауларында ішетін бір нәрсе сұрау үшін something қолданылады."
-      },
-      {
-        id: 53,
-        question: "There is …. in the next room, who wants to speak to you.",
-        variants: ["somebody", "anybody", "nobody", "some", "any"],
-        correct: "somebody",
-        explanation: "Болымды сөйлемде белгісіз бір адам («әлдекім») туралы айтқанда somebody қолданылады."
-      },
-      {
-        id: 54,
-        question: "Sam's pen is broken; he has got …. to write with.",
-        variants: ["nothing", "something", "anything", "some", "any"],
-        correct: "nothing",
-        explanation: "Қаламы сынып қалғандықтан, жазатын «ештеңесі жоқ» мағынасында nothing қолданылады."
-      },
-      {
-        id: 55,
-        question: "The policeman wanted me to tell him ….. I know.",
-        variants: ["everything", "something", "anything", "every", "some"],
-        correct: "everything",
-        explanation: "Полицей білетін «барлығын» айтуды сұрағанда everything қолданылады."
-      },
-      {
-        id: 56,
-        question: "I don't want ….. to help me. I can very well do it myself.",
-        variants: ["anybody", "somebody", "nobody", "any", "no"],
-        correct: "anybody",
-        explanation: "Болымсыз сөйлемде (don't want) «ешкімді» мағынасында anybody қолданылады (қос болымсыздық болмас үшін)."
-      },
-      {
-        id: 57,
-        question: "The museum is free. It doesn’t cost ….. to go in.",
-        variants: ["anything", "something", "nothing", "any", "no"],
-        correct: "anything",
-        explanation: "Doesn't cost болымсыз формасымен бірге «ештеңе тұрмайды» мағынасында anything қолданылады."
-      },
-      {
-        id: 58,
-        question: "Would you like ….. to drink? – Yes, please – a glass of apple juice.",
-        variants: ["something", "anything", "nothing", "somebody", "anybody"],
-        correct: "something",
-        explanation: "Would you like...? ұсыныс сөйлемінде something қолданылады."
-      },
-      {
-        id: 59,
-        question: "Let's have dinner. ….. is hungry.",
-        variants: ["everybody", "somebody", "anybody", "every", "some"],
-        correct: "everybody",
-        explanation: "Кешкі асқа шақырғанда «бәрі қарны ашты» мағынасында everybody (немесе somebody) келеді; мұнда everybody жалпы шақыруға сай."
-      },
-      {
-        id: 60,
-        question: "It's autumn. You can see yellow leaves …..",
-        variants: ["everywhere", "somewhere", "nowhere", "somebody", "some"],
-        correct: "everywhere",
-        explanation: "Күзде сары жапырақтар «барлық жерде» көрінеді — everywhere."
-      },
-      {
-        id: 61,
-        question: "Where ….. Susanne live?",
-        variants: ["Does", "Do", "Are", "Is", "was"],
-        correct: "Does",
-        explanation: "Susanne — жекеше 3-жақ; Present Simple сұраулы сөйлемінде Does көмекші етістігі қолданылады."
-      },
-      {
-        id: 62,
-        question: "What ….. you usually eat for breakfast?",
-        variants: ["Do", "Does", "Is", "Are", "Were"],
-        correct: "Do",
-        explanation: "You есімдігімен Present Simple сұраулы сөйлемінде Do қолданылады."
-      },
-      {
-        id: 63,
-        question: "Where … you live?",
-        variants: ["Do", "Does", "Are", "Is", "Am"],
-        correct: "Do",
-        explanation: "Where do you live? — тұрақты мекенжайды сұрайтын Present Simple сұрауы, көмекші етістігі Do."
-      },
-      {
-        id: 64,
-        question: "… you speak English?",
-        variants: ["Do", "Does", "Is", "Are", "Im"],
-        correct: "Do",
-        explanation: "Speak негізгі етістігімен you бастауышына Do сұраулық көмекші етістігі қойылады."
-      },
-      {
-        id: 65,
-        question: "… she have a car?",
-        variants: ["Does", "Do", "Is", "Are", "Am"],
-        correct: "Does",
-        explanation: "She үшін Present Simple сұрауында Does қолданылады (негізгі етістік бастапқы have күйінде қалады)."
-      },
-      {
-        id: 66,
-        question: "… hearing bad news make you depressed?",
-        variants: ["Does", "Do", "Is", "Are", "Am"],
-        correct: "Does",
-        explanation: "Герундийлік тіркес (hearing bad news) жекеше ұғым ретінде қарастырылып, Does make... құрылымы қолданылады."
-      },
-      {
-        id: 67,
-        question: "… you like chocolate?",
-        variants: ["Do", "Does", "Am", "Is", "Are"],
-        correct: "Do",
-        explanation: "Like етістігімен және you есімдігімен Do you like chocolate? деп сұралады."
-      },
-      {
-        id: 68,
-        question: "How often ….. you rent a video?",
-        variants: ["Do", "Does", "Are", "Is", "Am"],
-        correct: "Do",
-        explanation: "How often жиілікті сұрайды, you бастауышымен Present Simple-да Do қолданылады."
-      },
-      {
-        id: 69,
-        question: "… it rain a lot in Vienna?",
-        variants: ["Does", "Do", "Is", "Are", "Am"],
-        correct: "Does",
-        explanation: "Rain етістігімен және it есімдігімен сұраулы сөйлем Does it rain...? түрінде жасалады."
-      },
-      {
-        id: 70,
-        question: "… they live in London?",
-        variants: ["Do", "Does", "Are", "Is", "Am"],
-        correct: "Do",
-        explanation: "Көпше түрдегі they есімдігімен Present Simple сұрауында Do қолданылады."
-      },
-      {
-        id: 71,
-        question: "When can we meet again?",
-        variants: ["When you are free.", "It was two days ago.", "Can you help me?", "Yes, of course", "Thank you"],
-        correct: "When you are free.",
-        explanation: "«Қашан қайта кездесе аламыз?» деген сұраққа уақыт/шартпен жауап беретін нұсқа — When you are free."
-      },
-      {
-        id: 72,
-        question: "When do you study?",
-        variants: ["in the evenings", "at school", "in the library", "of, course", "at university"],
-        correct: "in the evenings",
-        explanation: "When («Қашан?») сұрағы мезгілді сұрайды, сондықтан in the evenings дұрыс."
-      },
-      {
-        id: 73,
-        question: "Let's have dinner now.",
-        variants: ["Tom isn't here yet", "You aren't eating.", "There aren't any.", "Have you a book?", "Don't you?"],
-        correct: "Tom isn't here yet",
-        explanation: "Кешкі асқа шақыруға сәйкес келетін сөйлем — Tom isn't here yet (Том әлі келген жоқ)."
-      },
-      {
-        id: 74,
-        question: "The snow was …… heavily when I left the house.",
-        variants: ["falling", "dropping", "landing", "descending", "rising"],
-        correct: "falling",
-        explanation: "Қар туралы «қатты жауып тұрды» мағынасында snow was falling тұрақты тіркесі қолданылады."
-      },
-      {
-        id: 75,
-        question: "I can't find my keys anywhere - I …… have left them at work.",
-        variants: ["must", "can", "ought", "would", "to be"],
-        correct: "must",
-        explanation: "Кілтті таба алмағанда оны жұмыста қалдырған болуы мүмкін деген күшті болжам үшін must have + V3 қолданылады."
-      },
-      {
-        id: 76,
-        question: "When a car pulled out in front of her, Jane did well not to …… control of her bicycle.",
-        variants: ["lose", "miss", "fail", "drop", "find"],
-        correct: "lose",
-        explanation: "«Басқаруды жоғалту» — lose control тұрақты тіркесі."
-      },
-      {
-        id: 77,
-        question: "According to Richard's …… the train leaves at 7 o'clock.",
-        variants: ["information", "opinion", "advice", "knowledge", "level"],
-        correct: "information",
-        explanation: "Пойыздың жүру уақыты туралы мәлімет/ақпарат мағынасында information сөзі сәйкес келеді."
-      },
-      {
-        id: 78,
-        question: "When you stay in a country for some time you get used to the people's …… of life.",
-        variants: ["way", "habit", "custom", "system", "life"],
-        correct: "way",
-        explanation: "«Өмір салты» ағылшын тілінде way of life тіркесімен беріледі."
-      },
-      {
-        id: 79,
-        question: "The builders are …… good progress with the new house.",
-        variants: ["making", "getting", "doing", "taking", "thinking"],
-        correct: "making",
-        explanation: "«Прогресс жасау / ілгерілеу» — make progress тұрақты тіркесі."
-      },
-      {
-        id: 80,
-        question: "She is now taking a more positive …… to her studies and should do well.",
-        variants: ["attitude", "behaviour", "manner", "style", "life"],
-        correct: "attitude",
-        explanation: "Оқуға деген көзқарас мағынасында attitude to (studies) қолданылады."
-      },
-      {
-        id: 81,
-        question: "What differences are there …… the English spoken in the UK and the English spoken in the US?",
-        variants: ["between", "among", "beside", "with", "and"],
-        correct: "between",
-        explanation: "Екі нәрсенің (Ұлыбритания ағылшын тілі мен АҚШ ағылшын тілі) арасындағы айырмашылықты айтқанда between қолданылады."
-      },
-      {
-        id: 82,
-        question: "At 6 p.m. I started to get angry with him because he was late ….",
-        variants: ["as usual", "in general", "typically", "usually", "never"],
-        correct: "as usual",
-        explanation: "«Әдеттегідей кешігіп келді» мағынасында сөйлем соңында as usual қолданылады."
-      },
-      {
-        id: 83,
-        question: "A local company has agreed to …… the school team with football shirts.",
-        variants: ["supply", "contribute", "give", "produce", "type"],
-        correct: "supply",
-        explanation: "Supply someone with something («біреуді бір нәрсемен қамтамасыз ету») — дұрыс құрылым."
-      },
-      {
-        id: 84,
-        question: "I really enjoy stories that are …… in the distant future.",
-        variants: ["set", "found", "put", "placed", "take"],
-        correct: "set",
-        explanation: "Оқиғаның қай уақытта/жерде өтетінін білдіру үшін be set in... етістігі қолданылады."
-      },
-      {
-        id: 85,
-        question: "That old saucepan will come in …… when we go camping.",
-        variants: ["handy", "convenient", "fitting", "suitable", "going"],
-        correct: "handy",
-        explanation: "Come in handy — «кәдеге жарау, пайдалы болу» мағынасындағы тұрақты идиома."
-      },
-      {
-        id: 86,
-        question: "You should not have a dog if you are not …… to look after it.",
-        variants: ["prepared", "adapted", "arranged", "decided", "get"],
-        correct: "prepared",
-        explanation: "Be prepared to do something («бір нәрсеге дайын болу») — дұрыс мағыналық тіркес."
-      },
-      {
-        id: 87,
-        question: "The windows in my flat are dirty. I haven't cleaned them yet. I ….. it this Saturday.",
-        variants: ["am going to do", "will do", "will be doing", "am doing", "is going to do"],
-        correct: "am going to do",
-        explanation: "Бұрыннан ойластырылған ниет/жоспар (терезелердің лас екенін көріп, сенбіде жууды ұйғару) үшін be going to қолданылады."
-      },
-      {
-        id: 88,
-        question: "Who ….. of the dog when you go to America?",
-        variants: ["is going to take care", "will take care", "will be taking care", "is taking care", "will be"],
-        correct: "is going to take care",
-        explanation: "Америкаға сапар жоспарына байланысты «итке кім қарайды?» сұрағында is going to take care (of) қолданылады."
-      },
-      {
-        id: 89,
-        question: "I see a man ___ the corner.",
-        variants: ["at", "in", "on", "under", "in front"],
-        correct: "at",
-        explanation: "«Бұрышта» мағынасында at the corner (немесе around the corner) қолданылады."
-      },
-      {
-        id: 90,
-        question: "She left _____ saying good bye.",
-        variants: ["without", "not", "no", "didn`t", "doesn`t"],
-        correct: "without",
-        explanation: "«Қоштаспай кетіп қалды» — without + V-ing (without saying goodbye)."
-      },
-      {
-        id: 91,
-        question: "I ….. to a party tomorrow. Would you like to come?",
-        variants: ["am going", "will be going", "will go", "will have gone", "is going"],
-        correct: "am going",
-        explanation: "Ертеңгі кешке бару жоспарланған/ұйымдастырылған іс ретінде Present Continuous (I am going) қолданылады."
-      },
-      {
-        id: 92,
-        question: "My young son _____ to read at the moment.",
-        variants: ["is learning", "is becoming", "is spending", "is learnt", "is climbing"],
-        correct: "is learning",
-        explanation: "At the moment («дәл қазіргі кезеңде оқуды үйреніп жүр») — Present Continuous (is learning)."
-      },
-      {
-        id: 93,
-        question: "We're _____ to have a surprise party for Harry.",
-        variants: ["planning", "want", "needing", "biting", "spending"],
-        correct: "planning",
-        explanation: "We're (we are) формасынан кейін жоспарлау мағынасында planning етістігі келеді."
-      },
-      {
-        id: 94,
-        question: "You can find more information on the company’s _____.",
-        variants: ["website", "online", "search engine", "google", "network"],
-        correct: "website",
-        explanation: "Компания туралы толық ақпарат табатын интернет-ресурс — website (веб-сайт)."
-      },
-      {
-        id: 95,
-        question: "I don’t _____ to buy a new phone. This one’s perfectly good.",
-        variants: ["need", "hope", "learn", "get", "be"],
-        correct: "need",
-        explanation: "«Жаңа телефон сатып алудың қажеті жоқ» мағынасында don't need to қолданылады."
-      },
-      {
-        id: 96,
-        question: "Carla is 13. She’s _____ school.",
-        variants: ["at", "on", "with", "in", "about"],
-        correct: "at",
-        explanation: "Оқушы ретінде мектепте оқып жүргенін айтқанда at school қолданылады."
-      },
-      {
-        id: 97,
-        question: "She’s a _____. She works for The Times newspaper.",
-        variants: ["journalist", "teacher", "waitress", "vet", "dentist"],
-        correct: "journalist",
-        explanation: "Газетте жұмыс істейтін маман — journalist (журналист)."
-      },
-      {
-        id: 98,
-        question: "I don’t have a job. I’m _____.",
-        variants: ["retired", "doctor", "architect", "politician", "soldier"],
-        correct: "retired",
-        explanation: "Жұмысы жоқ / зейнетке шыққан адам өзін retired (зейнеткер) деп сипаттайды."
-      },
-      {
-        id: 99,
-        question: "Do you work _____ an office?",
-        variants: ["in", "on", "by", "at", "to"],
-        correct: "in",
-        explanation: "Кеңсенің ішінде жұмыс істеу мағынасында in an office (немесе at an office) қолданылады; мұнда ішкі кеңістік ретінде in дұрыс."
-      },
-      {
-        id: 100,
-        question: "David’s a _____. He works at an Italian restaurant.",
-        variants: ["waiter", "shop assistant", "bank manager", "waitress", "lawyer"],
-        correct: "waiter",
-        explanation: "David — ер адамның есімі, сондықтан мейрамханада қызмет көрсететін мамандық атауы — waiter (даяшы)."
-      }
+    const bank=[
+      ["Лездік жылдамдық дегеніміз:",["радиус-вектордан уақыт бойынша алынған туынды","барлық жолдың барлық уақытқа қатынасы","үдеуден уақыт бойынша алынған туынды","жолдан уақыт бойынша алынған екінші туынды"],0,"v = dr/dt","Лездік жылдамдық — нүктенің радиус-векторының уақыт бойынша бірінші туындысы; ол траекторияға жанама бағытталады."],
+      ["ХБЖ-дағы бұрыштық жылдамдықтың өлшем бірлігі:",["м/с","рад/с²","айн","рад/с"],3,"ω = dφ/dt · [ω] = рад/с","Бұрыштық жылдамдық бұрылу бұрышының өзгеру жылдамдығын көрсетеді, сондықтан ХБЖ-да радиан/секундпен (рад/с) өлшенеді."],
+      ["Айналу кезіндегі сызықтық және бұрыштық жылдамдықтардың байланысы:",["v = ω/R","v = ωR","v = ω²R","v = R/ω"],1,"v = ωR","Шеңбер бойымен қозғалған нүктенің сызықтық жылдамдығы бұрыштық жылдамдық пен айналу радиусының көбейтіндісіне тең."],
+      ["Радиусы 0,5 м доңғалақ 4 рад/с жылдамдықпен айналады. Шетіндегі нүктенің сызықтық жылдамдығы:",["2 м/с","8 м/с","0,125 м/с","4,5 м/с"],0,"v = ωR","Есептеу: v = 4 · 0,5 = 2 м/с. Айналу осінен қашықтық артқан сайын сызықтық жылдамдық та артады."],
+      ["Дене 20 м/с жылдамдықпен вертикаль жоғары лақтырылды. Ең үлкен көтерілу биіктігі:",["10 м","40 м","200 м","20 м"],3,"h = v₀² / (2g)","Ең жоғарғы нүктеде жылдамдық 0-ге тең болады. g ≈ 10 м/с² деп алсақ: h = 20² / (2·10) = 400 / 20 = 20 м."],
+      ["Дененің айналу жиілігі 5 айн/с. Айналу периоды:",["0,2 с","5 с","0,5 с","2 с"],0,"T = 1 / ν","Айналу периоды жиілікке кері пропорционал: T = 1 / 5 = 0,2 с."],
+      ["Бұрыштық үдеу дегеніміз:",["бұрылу бұрышының уақыт бойынша туындысы","бұрыштық жылдамдықтың уақыт бойынша туындысы","сызықтық жылдамдықтың радиусқа қатынасы","бұрыштық жылдамдықтың радиусқа көбейтіндісі"],1,"ε = dω/dt","Бұрыштық үдеу бұрыштық жылдамдықтың уақыт бірлігінде қаншалықты тез өзгеретінін сипаттайды."],
+      ["Ньютонның бірінші заңы бойынша:",["F = ma","күштер теңгерілсе, дене тыныштықты не бірқалыпты түзу қозғалысын сақтайды","әсер күші қарсы әсер күшіне тең","барлық денелер бір-біріне тартылады"],1,"ΣF = 0 ⇒ v = const","Денеге әсер етуші күштер теңгерілсе (теңәрекетті күш нөл болса), үдеу болмайды және дене қозғалыс күйін сақтайды."],
+      ["Дене импульсінің формуласы:",["p = mv","p = ma","p = mv²/2","p = Ft²"],0,"p = mv","Механикалық импульс — векторлық шама, ол дене массасы мен жылдамдығының көбейтіндісіне тең."],
+      ["Сырғанау үйкеліс күшінің формуласы:",["F = N/μ","F = μ/N","F = μmv","F = μN"],3,"F_үйк = μN","Сырғанау үйкелісі үйкеліс коэффициенті μ мен нормаль реакция күші N-нің көбейтіндісіне тең."],
+      ["Массасы 5 кг білеуше горизонталь бетпен сырғанайды, μ = 0,2. Үйкеліс күші:",["1 Н","10 Н","25 Н","50 Н"],1,"N = mg, F = μN","Горизонталь бетте N = 5 · 10 = 50 Н. Сонда F = 0,2 · 50 = 10 Н."],
+      ["Қатаңдығы 200 Н/м серіппе 5 см-ге созылды. Серпімділік күшінің модулі:",["1000 Н","40 Н","10 Н","4 Н"],2,"F_серп = kx","5 см = 0,05 м. Гук заңы бойынша F = 200 · 0,05 = 10 Н."],
+      ["Импульстің сақталу заңы қай жүйеде орындалады?",["кез келген денелер жүйесінде","тұйық денелер жүйесінде","тек серпімді соқтығыста","тек инерциялық емес жүйеде"],1,"Σp_бас = Σp_соң (тұйық жүйе)","Сыртқы күштердің әсері болмаған немесе олар теңгерілген тұйық жүйеде толық импульс сақталады."],
+      ["Массасы 10 г оқ 500 м/с жылдамдықпен ұшады. Импульсі:",["5000 кг·м/с","50 кг·м/с","0,5 кг·м/с","5 кг·м/с"],3,"p = mv","Алдымен массаны ХБЖ-ға келтіреміз: 10 г = 0,01 кг. Есептеу: p = 0,01 · 500 = 5 кг·м/с."],
+      ["Материялық нүктенің оське қатысты инерция моменті:",["I = mr","I = mr²","I = m/r²","I = mr²/2"],1,"I = mr²","Нүктелік массаның инерция моменті оның массасы мен осьтен қашықтығының квадратының көбейтіндісіне тең."],
+      ["Айналмалы қозғалыс динамикасының негізгі теңдеуі:",["F = ma","L = Iω","M = Iε","M = Fr²"],2,"M = Iε","Айналмалы қозғалыста күш моменті инерция моменті мен бұрыштық үдеудің көбейтіндісіне тең (F = ma-ның айналмалы баламасы)."],
+      ["Оське қатысты күш моменті (l — күш иіні):",["M = Fl","M = F/l","M = Fm","M = Fv"],0,"M = Fl","Күш моменті күш модулі мен оның айналу осіне дейінгі иінінің көбейтіндісіне тең."],
+      ["Айналып тұрған дененің кинетикалық энергиясы:",["Iω","Iω²/2","Iε","mω²/2"],1,"E_к = Iω² / 2","Айналмалы қозғалыстың кинетикалық энергиясы ілгерілемелі қозғалыстағы mv²/2 формуласына ұқсас: Iω²/2."],
+      ["Инерция моменті 2 кг·м² дене 3 рад/с жылдамдықпен айналады. Импульс моменті:",["6 кг·м²/с","1,5 кг·м²/с","9 кг·м²/с","18 кг·м²/с"],0,"L = Iω","Импульс моменті: L = 2 · 3 = 6 кг·м²/с."],
+      ["Сырғанаушы айналу кезінде қолдарын денесіне жақындатады. Бұрыштық жылдамдығы:",["азаяды","өзгермейді","артады","нөлге тең болады"],2,"L = Iω = const","Қолды жинағанда инерция моменті I азаяды; импульс моменті сақталу үшін бұрыштық жылдамдық ω артады."],
+      ["Штейнер теоремасы (d — осьтер арасындағы қашықтық):",["I = I₀ − md²","I = I₀·md²","I = md²","I = I₀ + md²"],3,"I = I₀ + md²","Массалар центрінен өтетін осьпен салыстырғанда параллель осьтің инерция моменті әрқашан үлкен: I₀ + md²."],
+      ["Гармоникалық тербелістердің теңдеуі:",["x = A·cos(ωt + φ₀)","x = At²","x = A + ωt","x = A/t"],0,"x = A·cos(ωt + φ₀)","Гармоникалық тербеліс уақыт өткен сайын косинус немесе синус заңымен периодты өзгереді."],
+      ["Математикалық маятниктің тербеліс периоды:",["T = 2π√(m/k)","T = 2π√(l/g)","T = 2π√(g/l)","T = 2π√(k/m)"],1,"T = 2π√(l / g)","Математикалық маятник периоды массаға тәуелді емес; ол тек ұзындық l мен еркін түсу үдеуі g-ге байланысты."],
+      ["Тербеліс амплитудасы дегеніміз:",["бір толық тербеліс уақыты","1 с ішіндегі тербелістер саны","тербеліс фазасы","тепе-теңдік күйден ең үлкен ауытқу"],3,"x_max = A","Амплитуда — тербелуші дененің тепе-теңдік нүктесінен ең үлкен ауытқуының модулі."],
+      ["Тербеліс периоды 0,5 с. Тербеліс жиілігі:",["2 Гц","0,5 Гц","5 Гц","1 Гц"],0,"ν = 1 / T","Жиілік периодқа кері шама: ν = 1 / 0,5 = 2 Гц."],
+      ["Серіппелі маятниктің толық энергиясы (A — амплитуда):",["kA","kx","kA²/2","mA²/2"],2,"E = kA² / 2","Үйкеліс болмағанда толық механикалық энергия ең шеткі нүктедегі серпімділік энергиясына тең: kA²/2."],
+      ["Ұзындығы 2,5 м математикалық маятниктің периоды (g = 10 м/с²):",["≈ 3,14 с","≈ 1,57 с","≈ 6,28 с","0,5 с"],0,"T = 2π√(l / g)","Есептеу: T = 2π · √(2,5 / 10) = 2π · √0,25 = 2π · 0,5 = π ≈ 3,14 с."],
+      ["Идеал газ МКТ-сының негізгі теңдеуі:",["p = nkT","p = (1/3)·n·m₀·⟨v²⟩","pV = νRT","p = ρgh"],1,"p = (1/3) n m₀ ⟨v²⟩","МКТ-ның негізгі теңдеуі макроскопиялық қысымды молекулалар концентрациясы n, массасы m₀ және орташа квадрат жылдамдығымен байланыстырады."],
+      ["Авогадро тұрақтысы шамамен тең:",["6,02·10²³ моль⁻¹","1,38·10⁻²³ Дж/К","8,31 Дж/(моль·К)","9,8 м/с²"],0,"N_A ≈ 6,02·10²³ моль⁻¹","Кез келген заттың 1 моліндегі молекула немесе атом саны Авогадро тұрақтысына тең."],
+      ["64 г оттегі O₂ (M = 32 г/моль) зат мөлшері:",["0,5 моль","32 моль","4 моль","2 моль"],3,"ν = m / M","Зат мөлшері: ν = 64 / 32 = 2 моль."],
+      ["Больцман тұрақтысы k тең:",["8,31 Дж/(моль·К)","1,38·10⁻²³ Дж/К","6,02·10²³ моль⁻¹","6,67·10⁻¹¹ Н·м²/кг²"],1,"k ≈ 1,38·10⁻²³ Дж/К","Больцман тұрақтысы R / N_A қатынасына тең және бір молекуланың температурамен байланысын береді."],
+      ["Газдың абсолют температурасын 2 есе арттырды. Молекулалардың орташа кинетикалық энергиясы:",["2 есе азаяды","4 есе артады","өзгермейді","2 есе артады"],3,"⟨E_к⟩ = (3/2) kT","Молекулалардың орташа ілгерілемелі кинетикалық энергиясы Кельвин температурасына тура пропорционал, сондықтан 2 есе артады."],
+      ["Идеал газ деп мына газды айтады:",["тығыздығы өте үлкен","молекула өлшемі мен өзара әсерін ескермеуге болатын газ","молекулалары қозғалмайтын газ","қысымы өте жоғары газ"],1,"Идеал газ моделі","Идеал газ теориясында молекулалардың меншікті көлемі мен соқтығысудан басқа уақыттағы тартылыс/тебіліс күштері еленбейді."],
+      ["Менделеев–Клапейрон теңдеуі:",["pV = (m/M)RT","p = nkT²","pV = const","p/V = RT"],0,"pV = (m/M)RT","Идеал газ күй теңдеуі қысым, көлем, масса, молярлық масса және абсолют температураны байланыстырады."],
+      ["Изобаралық процесс қай шама тұрақты болғанда өтеді?",["көлем","қысым","температура","жылу мөлшері"],1,"p = const (изобаралық)","«Бар» — қысым өлшемі; изобаралық процесте қысым өзгермейді."],
+      ["Шарль заңы (V = const, m = const):",["p/T = const","pV = const","V/T = const","pT = const"],0,"p / T = const (V = const)","Тұрақты көлемде газ қысымы абсолют температураға тура пропорционал өзгереді."],
+      ["Газ 300 К-нен 600 К-ге дейін изобаралық қыздырылды. Бастапқы көлемі 2 л. Соңғы көлемі:",["1 л","4 л","8 л","2 л"],1,"V₁ / T₁ = V₂ / T₂","Температура 300 К-ден 600 К-ге дейін (2 есе) артты. Изобаралық процесте көлем де 2 есе артады: V₂ = 2 · 2 = 4 л."],
+      ["Әмбебап газ тұрақтысы R тең:",["1,38·10⁻²³ Дж/К","6,02·10²³ моль⁻¹","8,31 Дж/(моль·К)","9,81 м/с²"],2,"R ≈ 8,31 Дж/(моль·К)","R = k · N_A теңдігінен шығады және Менделеев–Клапейрон теңдеуінде қолданылады."],
+      ["300 К температурадағы 2 моль газ 0,05 м³ көлем алады. Қысымы (R = 8,31):",["10 кПа","1 МПа","50 кПа","≈ 100 кПа"],3,"p = νRT / V","Есептеу: p = (2 · 8,31 · 300) / 0,05 = 4986 / 0,05 = 99 720 Па ≈ 100 кПа."],
+      ["Термодинамиканың бірінші заңы (A — газдың жұмысы):",["Q = A − ΔU","Q = ΔU + A","Q = ΔU·A","Q = ΔU/A"],1,"Q = ΔU + A","Газға берілген жылу мөлшері оның ішкі энергиясын өзгертуге және сыртқы күштерге қарсы жұмыс атқаруға жұмсалады."],
+      ["Бір атомды идеал газдың ішкі энергиясы:",["U = νRT","U = (5/2)νRT","U = (3/2)νRT","U = (1/2)νRT"],2,"U = (3/2) νRT","Бір атомды газдың ілгерілемелі қозғалысының 3 еркіндік дәрежесі бар, сондықтан U = (3/2)νRT."],
+      ["Идеал газдағы изотермиялық процесте:",["ΔU = 0, Q = A","Q = 0, A = −ΔU","A = 0, Q = ΔU","Q = 0, ΔU = 0"],0,"T = const ⇒ ΔU = 0 ⇒ Q = A","Идеал газдың ішкі энергиясы тек температураға тәуелді; температура тұрақты болса, ΔU = 0."],
+      ["Адиабаталық процесс дегеніміз:",["T = const","p = const","Q = 0, жылу алмасу жоқ","V = const"],2,"Q = 0 (адиабаталық)","Адиабаталық процесте жүйе қоршаған ортамен жылу алмаспайды (Q = 0)."],
+      ["Газ 2·10⁵ Па қысымда изобаралық ұлғайып, көлемі 0,01 м³-ге артты. Жұмысы:",["200 Дж","20 000 Дж","2·10⁷ Дж","2000 Дж"],3,"A = p·ΔV","Изобаралық жұмыс: A = 2·10⁵ · 0,01 = 2000 Дж."],
+      ["Жылу машинасы қыздырғыштан 1000 Дж алып, суытқышқа 600 Дж береді. ПӘК-і:",["60 %","40 %","167 %","25 %"],1,"η = (Q₁ − Q₂) / Q₁","Пайдалы жұмыс A = 1000 − 600 = 400 Дж. ПӘК: η = 400 / 1000 = 0,40 = 40 %."],
+      ["Кулон заңы:",["F = k·|q₁q₂|/r²","F = k·q₁q₂·r²","F = q₁q₂/r","F = Gm₁m₂/r²"],0,"F = k |q₁q₂| / r²","Екі нүктелік қозғалмайтын зарядтың өзара әсер күші зарядтардың көбейтіндісіне тура, арақашықтық квадратына кері пропорционал."],
+      ["Электр өрісінің кернеулігі:",["E = Fq","E = F/q","E = q/F","E = kq/r"],1,"E = F / q","Электр өрісі кернеулігі өрістің оң сынақ зарядқа әсер ететін күшінің сол заряд шамасына қатынасымен анықталады."],
+      ["Екі нүктелік зарядтың арақашықтығын 2 есе арттырды. Өзара әсер күші:",["4 есе азаяды","2 есе азаяды","2 есе артады","4 есе артады"],0,"F ∝ 1 / r²","Қашықтық r екі есе артса, бөлімдегі 2² = 4 санына байланысты күш 4 есе кемиді."],
+      ["2 мкКл заряд 100 В потенциалдар айырымы арқылы орын ауыстырады. Өрістің жұмысы:",["50 Дж","2·10⁻⁴ Дж","2·10⁻⁸ Дж","200 Дж"],1,"A = qU","2 мкКл = 2·10⁻⁶ Кл. Есептеу: A = 2·10⁻⁶ · 100 = 2·10⁻⁴ Дж."],
+      ["ХБЖ-дағы электр өрісі кернеулігінің өлшем бірлігі:",["В","Кл","В/м","Дж"],2,"[E] = В/м (немесе Н/Кл)","E = U / d формуласынан кернеулік бірлігі — вольт/метр (В/м)."],
+      ["4 нКл зарядтан 0,2 м қашықтықтағы өріс кернеулігі (k = 9·10⁹):",["180 В/м","36 В/м","9000 В/м","900 В/м"],3,"E = kq / r²","4 нКл = 4·10⁻⁹ Кл, r² = 0,04 м². Есептеу: E = (9·10⁹ · 4·10⁻⁹) / 0,04 = 36 / 0,04 = 900 В/м."],
+      ["Тізбек бөлігі үшін Ом заңы:",["I = UR","I = U/R","I = R/U","U = I/R"],1,"I = U / R","Тізбек бөлігіндегі ток күші ұштарындағы кернеуге тура, ал кедергіге кері пропорционал."],
+      ["20 Ом резисторға 10 В кернеу түсірілген. Ток күші:",["200 А","2 А","0,5 А","30 А"],2,"I = U / R","Есептеу: I = 10 / 20 = 0,5 А."],
+      ["Ток күші мына формуламен анықталады:",["I = q/t","I = qt","I = t/q","I = q/U"],0,"I = q / t","Ток күші өткізгіштің көлденең қимасы арқылы t уақытта тасымалданатын зарядтың сол уақытқа қатынасына тең."],
+      ["4 Ом және 6 Ом резисторлар тізбектей жалғанған. Жалпы кедергі:",["2,4 Ом","24 Ом","1,5 Ом","10 Ом"],3,"R_жалпы = R₁ + R₂","Тізбектей жалғағанда жалпы кедергі жеке кедергілердің қосындысына тең: R = 4 + 6 = 10 Ом."],
+      ["Электр құралы 220 В кернеуде және 5 А токта жұмыс істейді. Қуаты:",["44 Вт","225 Вт","1100 Вт","215 Вт"],2,"P = U · I","Электр тогының қуаты кернеу мен ток күшінің көбейтіндісіне тең: P = 220 · 5 = 1100 Вт."],
+      ["Джоуль–Ленц заңы:",["Q = IRt","Q = I²R/t","Q = IR²t","Q = I²Rt"],3,"Q = I²Rt","Тогы бар өткізгіште бөлінетін жылу мөлшері ток күшінің квадратына, кедергіге және уақытқа тура пропорционал."],
+      ["Био–Савар–Лаплас заңы арқылы не табылады?",["екі зарядтың өзара әрекеттесу күші","ток элементі тудыратын магнит өрісінің индукциясы","индукция ЭҚК-і","Лоренц күші"],1,"dB = (μ₀ / 4π) · (I dl sinα / r²)","Био–Савар–Лаплас заңы қозғалыстағы заряд немесе ток элементінің кеңістіктегі нүктеде тудыратын магнит индукциясын анықтайды."],
+      ["ХБЖ-дағы магнит индукциясының өлшем бірлігі:",["Тл (тесла)","Вб (вебер)","Гн (генри)","Ф (фарад)"],0,"[B] = Тл (тесла)","Магнит өрісінің күштік сипаттамасы — магнит индукциясы ХБЖ-да тесламен (Тл) өлшенеді."],
+      ["Ұзын түзу өткізгіштен r қашықтықтағы магнит индукциясы:",["B = μ₀I/(2r)","B = μ₀Ir","B = μ₀/(2πIr)","B = μ₀I/(2πr)"],3,"B = μ₀I / (2πr)","Түзу ұзын өткізгіштің магнит индукциясы ток күшіне тура, арақашықтыққа кері пропорционал."],
+      ["Магнит өрісіндегі тогы бар өткізгішке әсер ететін Ампер күші:",["F = qvB","F = IBl·sinα","F = IB/l","F = kq₁q₂/r²"],1,"F_А = IBl sinα","Ампер күші ток күшіне, магнит индукциясына, өткізгіш ұзындығына және олардың арасындағы бұрыш синусына тәуелді."],
+      ["Магнит өрісінде қозғалған зарядқа әсер ететін Лоренц күші:",["F = IBl","F = qE","F = qvB·sinα","F = mv²/R"],2,"F_Л = qvB sinα","Магнит өрісінде v жылдамдықпен қозғалған q зарядқа әсер ететін күш модулі qvB sinα-ға тең."],
+      ["Магнит тұрақтысы μ₀ тең:",["8,85·10⁻¹² Ф/м","9·10⁹ Н·м²/Кл²","6,67·10⁻¹¹ Н·м²/кг²","4π·10⁻⁷ Гн/м"],3,"μ₀ = 4π·10⁻⁷ Гн/м","Вакуумның магнит тұрақтысы нақты мәні бойынша 4π·10⁻⁷ Гн/м-ге тең."],
+      ["Электромагниттік индукция ЭҚК-іне арналған Фарадей заңы:",["ε = −dΦ/dt","ε = IR","ε = BS","ε = −L·I"],0,"ε_i = −dΦ / dt","Индукция ЭҚК-і контур арқылы өтетін магнит ағынының өзгеру жылдамдығына тең."],
+      ["Ленц ережесі бойынша индукциялық токтың магнит өрісі:",["әрқашан сыртқы өріспен бағыттас","оны тудырған магнит ағынының өзгерісіне қарсы әрекет етеді","сыртқы өріске перпендикуляр","нөлге тең"],1,"Ленц ережесі (энергия сақталуы)","Индукциялық ток өзінің магнит өрісімен сыртқы магнит ағынының өзгерісіне қарсы әсер ететін бағытта бағытталады."],
+      ["Жазық контур арқылы өтетін магнит ағыны (α — B мен нормаль арасындағы бұрыш):",["Φ = B/S","Φ = BSt","Φ = B²S","Φ = BS·cosα"],3,"Φ = BS cosα","Магнит ағыны индукция векторының контур нормаліне проекциясы мен ауданның көбейтіндісіне тең."],
+      ["L = 0,1 Гн катушкадағы ток 0,1 с ішінде 2 А-ге өзгереді. Өздік индукция ЭҚК-інің модулі:",["2 В","0,02 В","20 В","0,2 В"],0,"|ε_өз| = L |ΔI / Δt|","Есептеу: |ε| = 0,1 · (2 / 0,1) = 0,1 · 20 = 2 В."],
+      ["ХБЖ-дағы индуктивтіліктің өлшем бірлігі:",["Ф (фарад)","Тл (тесла)","Вб (вебер)","Гн (генри)"],3,"[L] = Гн (генри)","Өткізгіштің немесе катушканың индуктивтілігі ХБЖ-да генримен (Гн) өлшенеді."],
+      ["Идеал тербелмелі контурда конденсатордың электр өрісінің энергиясы периодты түрде қайда айналады?",["тек жылу энергиясына","механикалық энергияға","катушканың магнит өрісінің энергиясына","химиялық энергияға"],2,"W_эл = q²/(2C) ↔ W_маг = LI²/2","Идеал LC-контурда шығын жоқ, сондықтан энергия конденсатор электр өрісі мен катушка магнит өрісі арасында алмасады."],
+      ["Жарықтың шағылу заңы:",["түсу бұрышы шағылу бұрышына тең","шағылу бұрышы түсу бұрышынан екі есе үлкен","sinα/sinγ = n","шағылу бұрышы әрқашан 90°"],0,"α = β (нормальдан өлшенеді)","Шағылған сәуле түскен сәуле мен шағылу нүктесіне тұрғызылған перпендикулярмен бір жазықтықта жатады және түсу бұрышы шағылу бұрышына тең."],
+      ["Жинағыш линзаның фокус аралығы 0,25 м. Оптикалық күші:",["0,25 дптр","2,5 дптр","25 дптр","4 дптр"],3,"D = 1 / F","Оптикалық күш фокус аралығына кері шама: D = 1 / 0,25 = 4 дптр (диоптрий)."],
+      ["Жұқа линза формуласы (d — затқа дейінгі, f — кескінге дейінгі қашықтық):",["F = d + f","1/F = d − f","1/F = 1/d + 1/f","F = d·f"],2,"1 / F = 1 / d + 1 / f","Жұқа линзаның негізгі формуласы линзаның фокус аралығын зат пен кескінге дейінгі қашықтықтармен байланыстырады."],
+      ["Шынының сыну көрсеткіші 1,5. Шыныдағы жарық жылдамдығы (c = 3·10⁸ м/с):",["4,5·10⁸ м/с","2·10⁸ м/с","1,5·10⁸ м/с","3·10⁸ м/с"],1,"v = c / n","Ортадағы жарық жылдамдығы вакуумдағы жылдамдықтан n есе кем: v = (3·10⁸) / 1,5 = 2·10⁸ м/с."],
+      ["Толық ішкі шағылу жарық қай бағытта өткенде мүмкін?",["оптикалық тығыздығы аз ортадан тығыз ортаға","тек вакуумда","түсу бұрышы нөлге тең болғанда","оптикалық тығыздығы көп ортадан тығыздығы аз ортаға"],3,"n₁ > n₂ және α ≥ α_шек","Толық ішкі шағылу тек оптикалық тығыздығы жоғары ортадан тығыздығы төмен ортаға өткенде ғана байқалады."],
+      ["Шашыратқыш линза заттың қандай кескінін береді?",["нақты, төңкерілген","нақты, үлкейтілген","жалған, тура, кішірейтілген","жалған, төңкерілген"],2,"Шашыратқыш линза кескіні","Нақты зат үшін шашыратқыш линза әрқашан линзаның зат жағында орналасқан жалған, тура және кішірейтілген кескін береді."]
     ];
 
+    const QUESTIONS_BANK = bank.map(([question, variants, correctIndex, rule, analysis], idx) => ({
+      id: idx + 1,
+      question,
+      variants,
+      correct: variants[correctIndex],
+      rule,
+      analysis
+    }));
+
     // =========================================================================
-    // 2. STORAGE KEYS & STATE MANAGEMENT
+    // 2. САҚТАУ КІЛТТЕРІ МЕН КҮЙ БАСҚАРУЫ
     // =========================================================================
     const STORAGE_KEYS = {
-      MASTERED: 'eng100_mastered_ids_v1',
-      MISSED_QUEUE: 'eng100_missed_queue_v1',
-      HISTORY: 'eng100_history_v1',
-      SESSION: 'eng100_active_session_v1',
-      THEME: 'eng100_theme_v1'
+      MASTERED: 'phys75_mastered_ids_v1',
+      MISSED_QUEUE: 'phys75_missed_queue_v1',
+      HISTORY: 'phys75_history_v1',
+      SESSION: 'phys75_active_session_v1',
+      THEME: 'phys75_theme_v1'
     };
 
     const SESSION_SIZE = 25;
-    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+    const LETTERS = ['A', 'B', 'C', 'D'];
 
     let state = {
       masteredIds: [],
@@ -1166,7 +502,7 @@
     }
 
     // =========================================================================
-    // 3. SHUFFLING & 25-QUESTION SAMPLING ENGINE
+    // 3. АРАЛАСТЫРУ ЖӘНЕ 25 СҰРАҚТЫ ТАҢДАУ
     // =========================================================================
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -1181,12 +517,6 @@
       return QUESTIONS_BANK.find((q) => q.id === id) || null;
     }
 
-    /**
-     * Selects up to 25 questions sampled across the 100-question bank:
-     * - In 'mistakes' mode: prioritizes missedQueue items first, then remaining unseen/non-mastered.
-     * - In 'standard' mode: prioritizes missedQueue + unseen (not mastered) questions sampled across the bank,
-     *   and if fewer than 25 remain, fills up to 25 from remaining bank questions without duplicates in the session.
-     */
     function buildSessionQuestions(mode = 'standard', explicitIds = null) {
       const masteredSet = new Set(state.masteredIds);
       const selectedIds = [];
@@ -1205,9 +535,7 @@
       if (Array.isArray(explicitIds) && explicitIds.length > 0) {
         explicitIds.slice(0, SESSION_SIZE).forEach((id) => addId(id, true));
       } else if (mode === 'mistakes') {
-        // Prioritize missed queue first
         shuffleArray(state.missedQueue).forEach((id) => addId(id, true));
-        // Fill remaining up to 25 with unmastered questions, then any other questions
         const unmastered = shuffleArray(QUESTIONS_BANK.filter((q) => !masteredSet.has(q.id)).map((q) => q.id));
         unmastered.forEach((id) => addId(id, false));
         if (selectedIds.length < SESSION_SIZE) {
@@ -1215,14 +543,14 @@
           rest.forEach((id) => addId(id, false));
         }
       } else {
-        // Standard 25-question test: prioritize missed queue + unmastered questions across the whole bank
+        // Қате кеткен сұрақтарды басымдықпен қосамыз
         shuffleArray(state.missedQueue).forEach((id) => addId(id, true));
 
-        // Sample evenly across bank sections so questions come from across all 100 items
+        // 75 сұрақтың барлық бөлімдерінен біркелкі іріктеу
         const unmastered = QUESTIONS_BANK.filter((q) => !masteredSet.has(q.id) && !selectedSet.has(q.id));
-        const buckets = [[], [], [], []]; // Q1-25, Q26-50, Q51-75, Q76-100
+        const buckets = [[], [], []]; // Q1-25, Q26-50, Q51-75
         unmastered.forEach((q) => {
-          const idx = Math.min(3, Math.floor((q.id - 1) / 25));
+          const idx = Math.min(2, Math.floor((q.id - 1) / 25));
           buckets[idx].push(q.id);
         });
         buckets.forEach((b, idx) => {
@@ -1232,7 +560,7 @@
         let addedInRound = true;
         while (selectedIds.length < SESSION_SIZE && addedInRound) {
           addedInRound = false;
-          for (let b = 0; b < 4 && selectedIds.length < SESSION_SIZE; b++) {
+          for (let b = 0; b < 3 && selectedIds.length < SESSION_SIZE; b++) {
             if (buckets[b].length > 0) {
               addId(buckets[b].shift(), false);
               addedInRound = true;
@@ -1240,14 +568,12 @@
           }
         }
 
-        // If fewer than 25 unmastered questions remain, fill from the rest of the 100-question bank
         if (selectedIds.length < SESSION_SIZE) {
           const remaining = shuffleArray(QUESTIONS_BANK.map((q) => q.id).filter((id) => !selectedSet.has(id)));
           remaining.forEach((id) => addId(id, false));
         }
       }
 
-      // Build shuffled variant arrays per question
       const items = selectedIds.map((qId) => {
         const bankQ = getQuestionById(qId);
         return {
@@ -1280,7 +606,7 @@
     }
 
     // =========================================================================
-    // 4. ANSWERING, MASTERY & HISTORY LOGIC
+    // 4. ЖАУАП БЕРУ, МЕҢГЕРУ ЖӘНЕ ТАРИХ ЛОГИКАСЫ
     // =========================================================================
     function handleSelectOption(variantIndex) {
       const session = state.session;
@@ -1297,13 +623,11 @@
       item.userAnswer = chosenVariant;
       item.isCorrect = isCorrect;
 
-      // Update masteredIds and missedQueue
       const masteredSet = new Set(state.masteredIds);
       if (isCorrect) {
         masteredSet.add(bankQ.id);
         state.missedQueue = state.missedQueue.filter((id) => id !== bankQ.id);
       } else {
-        // Ensure it's in missedQueue so it repeats in upcoming tests
         if (!state.missedQueue.includes(bankQ.id)) {
           state.missedQueue.push(bankQ.id);
         }
@@ -1338,7 +662,6 @@
           questionIds: session.items.map((i) => i.questionId),
           wrongIds: session.items.filter((i) => i.isCorrect === false).map((i) => i.questionId)
         });
-        // Keep last 50 test runs
         if (state.history.length > 50) {
           state.history = state.history.slice(0, 50);
         }
@@ -1352,13 +675,22 @@
       }
     }
 
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function renderSummaryCard(correctCount, total, answeredCount) {
       const card = document.getElementById('summaryCard');
       const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
 
       document.getElementById('summaryScoreTitle').textContent = `${correctCount} / ${total} дұрыс (${pct}%)`;
       document.getElementById('summarySubtitle').textContent =
-        `Жауап берілгені: ${answeredCount}/${total} • Жалпы меңгерілгені: ${state.masteredIds.length}/100`;
+        `Жауап берілгені: ${answeredCount}/${total} • Жалпы меңгерілгені: ${state.masteredIds.length}/${QUESTIONS_BANK.length}`;
 
       const wrongItems = state.session.items.filter((i) => i.isCorrect === false);
       const wrongListEl = document.getElementById('summaryWrongList');
@@ -1376,14 +708,14 @@
         wrongListEl.innerHTML =
           `<div class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Қате жауап берілген сұрақтар (${wrongItems.length})</div>` +
           wrongItems
-            .map((item, idx) => {
+            .map((item) => {
               const q = getQuestionById(item.questionId);
               const sessionIdx = state.session.items.findIndex((x) => x.questionId === item.questionId);
               return `
                 <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/70">
                   <div class="flex items-start justify-between gap-2">
                     <div class="text-sm font-bold text-slate-900 dark:text-white">
-                      #${sessionIdx + 1} (Q${q.id}): ${escapeHTML(q.question)}
+                      #${sessionIdx + 1} (#Q${q.id}): ${escapeHTML(q.question)}
                     </div>
                     <button
                       type="button"
@@ -1400,7 +732,10 @@
                     Дұрыс жауап: <span class="font-semibold">${escapeHTML(q.correct)}</span>
                   </div>
                   <div class="text-xs mt-2 text-slate-700 dark:text-slate-300 leading-relaxed">
-                    <span class="font-semibold">Түсіндірме:</span> ${escapeHTML(q.explanation)}
+                    <span class="font-semibold text-indigo-700 dark:text-indigo-300">Формула / Ереже:</span> ${escapeHTML(q.rule)}
+                  </div>
+                  <div class="text-xs mt-1 text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <span class="font-semibold">Талдау:</span> ${escapeHTML(q.analysis)}
                   </div>
                 </div>
               `;
@@ -1413,17 +748,8 @@
     }
 
     // =========================================================================
-    // 5. RENDERING UI COMPONENTS
+    // 5. ИНТЕРФЕЙСТІ СЫЗУ
     // =========================================================================
-    function escapeHTML(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
     function renderStats() {
       const masteredCount = state.masteredIds.length;
       const pct = Math.round((masteredCount / QUESTIONS_BANK.length) * 100);
@@ -1490,7 +816,7 @@
             <button
               type="button"
               onclick="jumpToQuestion(${idx})"
-              title="Сұрақ #${idx + 1} (Банктегі #Q${item.questionId})"
+              title="Сұрақ #${idx + 1} (Базадағы #Q${item.questionId})"
               class="h-9 rounded-lg text-xs border transition flex items-center justify-center cursor-pointer ${colorClasses} ${activeRing}"
             >
               ${idx + 1}
@@ -1567,14 +893,14 @@
         })
         .join('');
 
-      // Render Explanation Box
       const feedbackBox = document.getElementById('feedbackBox');
       if (hasAnswered) {
         feedbackBox.classList.remove('hidden');
         const iconEl = document.getElementById('feedbackIcon');
         const titleEl = document.getElementById('feedbackTitle');
         const correctLineEl = document.getElementById('feedbackCorrectLine');
-        const expEl = document.getElementById('feedbackExplanation');
+        const ruleEl = document.getElementById('feedbackRule');
+        const analysisEl = document.getElementById('feedbackAnalysis');
 
         if (item.isCorrect) {
           feedbackBox.className =
@@ -1589,12 +915,12 @@
           titleEl.textContent = 'Қате жауап';
           correctLineEl.innerHTML = `Дұрыс нұсқа: <span class="font-bold underline">${escapeHTML(bankQ.correct)}</span> • Сұрақ қайталау тізіміне сақталды.`;
         }
-        expEl.textContent = bankQ.explanation;
+        ruleEl.textContent = bankQ.rule;
+        analysisEl.textContent = bankQ.analysis;
       } else {
         feedbackBox.classList.add('hidden');
       }
 
-      // Prev / Next state
       document.getElementById('btnPrev').disabled = idx <= 0;
       const btnNext = document.getElementById('btnNext');
       if (idx >= session.items.length - 1) {
@@ -1688,12 +1014,11 @@
     }
 
     // =========================================================================
-    // 6. EVENT LISTENERS & KEYBOARD SHORTCUTS
+    // 6. ОҚИҒА ТЫҢДАУШЫЛАР МЕН ПЕРНЕТАҚТА ТӨТЕ ЖОЛДАРЫ
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       loadPersistedState();
 
-      // Resume active session or start a fresh 25-question test
       if (!state.session || !Array.isArray(state.session.items) || state.session.items.length === 0) {
         state.session = buildSessionQuestions('standard');
         persistAll();
@@ -1701,12 +1026,10 @@
 
       renderAll();
 
-      // New 25-question test
       document.getElementById('btnNewTest').addEventListener('click', () => {
         startNewTest('standard');
       });
 
-      // Mistakes drill
       document.getElementById('btnMistakesDrill').addEventListener('click', () => {
         if (state.missedQueue.length === 0) {
           showToast('Қазір қайталау қажет қате сұрақтар тізімі бос!');
@@ -1715,7 +1038,6 @@
         startNewTest('mistakes');
       });
 
-      // History toggle
       document.getElementById('btnHistory').addEventListener('click', () => {
         const panel = document.getElementById('historyPanel');
         const isHidden = panel.classList.contains('hidden');
@@ -1732,7 +1054,6 @@
         document.getElementById('historyPanel').classList.add('hidden');
       });
 
-      // Reset progress
       document.getElementById('btnReset').addEventListener('click', () => {
         openConfirmModal(
           'Прогресті толық тазарту',
@@ -1751,12 +1072,10 @@
         );
       });
 
-      // Theme toggle
       document.getElementById('btnTheme').addEventListener('click', () => {
         applyTheme(state.theme === 'dark' ? 'light' : 'dark');
       });
 
-      // Prev / Next / Finish buttons
       document.getElementById('btnPrev').addEventListener('click', () => {
         if (!state.session) return;
         jumpToQuestion(state.session.currentIndex - 1);
@@ -1776,7 +1095,6 @@
         finalizeSession(true);
       });
 
-      // Summary buttons
       document.getElementById('btnReviewWrong').addEventListener('click', () => {
         const session = state.session;
         if (!session) return;
@@ -1790,7 +1108,6 @@
         startNewTest('standard');
       });
 
-      // Modal controls
       document.getElementById('modalCancel').addEventListener('click', closeConfirmModal);
       document.getElementById('modalConfirm').addEventListener('click', () => {
         const cb = pendingConfirmCallback;
@@ -1798,7 +1115,7 @@
         if (typeof cb === 'function') cb();
       });
 
-      // Keyboard shortcuts: A-E for variants, Left/Right arrows for navigation
+      // Пернетақта төте жолдары: A–D (кирилл А/В/С/Д және 1–4), ← / →, Escape
       document.addEventListener('keydown', (e) => {
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
@@ -1810,8 +1127,9 @@
         }
 
         const key = e.key.toUpperCase();
-        const letterIdx = LETTERS.indexOf(key);
-        if (letterIdx !== -1) {
+        const keyMap = { A: 0, 'А': 0, '1': 0, B: 1, 'В': 1, '2': 1, C: 2, 'С': 2, '3': 2, D: 3, 'Д': 3, '4': 3 };
+        if (key in keyMap) {
+          const letterIdx = keyMap[key];
           const session = state.session;
           const item = session && session.items[session.currentIndex];
           if (item && letterIdx < item.shuffledVariants.length) {
